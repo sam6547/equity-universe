@@ -1747,6 +1747,3498 @@
    "program": "LEVEL I",
    "underlying": "9983",
    "checked": "2026-12-07"
+  },
+  "FSNUY": {
+   "ratio": "4 : 1",
+   "k": 4.0,
+   "cusip": "35804M105",
+   "depositary": "JPM",
+   "program": "LEVEL I",
+   "underlying": "FRE",
+   "checked": "2026-12-07"
+  },
+  "FSRCY": {
+   "ratio": "1 : 100",
+   "k": 0.01,
+   "cusip": "33617N105",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "FR",
+   "checked": "2026-12-07"
+  },
+  "FSUGY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "34959A206",
+   "depositary": "CITI",
+   "program": "LEVEL I",
+   "underlying": "FMG",
+   "checked": "2026-12-07"
+  },
+  "FUJHY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "86428V104",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "7270",
+   "checked": "2026-12-07"
+  },
+  "FUJIY": {
+   "ratio": "2 : 1",
+   "k": 2.0,
+   "cusip": "35958N107",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "4901",
+   "checked": "2026-12-07"
+  },
+  "GARPY": {
+   "ratio": "1 : 100",
+   "k": 0.01,
+   "cusip": "380787200",
+   "depositary": "BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "GGR",
+   "checked": "2026-12-07"
+  },
+  "GASNY": {
+   "ratio": "5 : 1",
+   "k": 5.0,
+   "cusip": "63903X103",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "NTGY SM",
+   "checked": "2026-12-07"
+  },
+  "GBERY": {
+   "ratio": "10:1",
+   "k": 10.0,
+   "cusip": "36840V109",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "GEBN",
+   "checked": "2026-12-07"
+  },
+  "GELHY": {
+   "ratio": "1 : 20",
+   "k": 0.05,
+   "cusip": "36847Q202",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "175",
+   "checked": "2026-12-07"
+  },
+  "GGDVY": {
+   "ratio": "1 : 50",
+   "k": 0.02,
+   "cusip": "400654208",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "270",
+   "checked": "2026-12-07"
+  },
+  "GJNSY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "37636X101",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "GJF",
+   "checked": "2026-12-07"
+  },
+  "GLAPY": {
+   "ratio": "1 : 5",
+   "k": 0.2,
+   "cusip": "376788105",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "GLB",
+   "checked": "2026-12-07"
+  },
+  "GLNCY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "37827X100",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "GLEN",
+   "checked": "2026-12-07"
+  },
+  "GLPEY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "364097105",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "GALP",
+   "checked": "2026-12-07"
+  },
+  "GMAB": {
+   "ratio": "10:1",
+   "k": 10.0,
+   "cusip": "372303206",
+   "depositary": "JPM",
+   "program": "LEVEL III",
+   "underlying": "GMAB DC",
+   "checked": "2026-12-07"
+  },
+  "GNGBY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "37427X104",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "GETIB",
+   "checked": "2026-12-07"
+  },
+  "GNNDY": {
+   "ratio": "1 : 3",
+   "k": 0.3333333333333333,
+   "cusip": "3621ME105",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "GN",
+   "checked": "2026-12-07"
+  },
+  "GRFS": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "398438408",
+   "depositary": "DB",
+   "program": "LEVEL III",
+   "underlying": "GRF/P",
+   "checked": "2026-12-07"
+  },
+  "GRPTY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "37428N105",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "GET",
+   "checked": "2026-12-07"
+  },
+  "GRVY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "38911N206",
+   "depositary": "BNY",
+   "program": "LEVEL III",
+   "underlying": "GRAVYZ",
+   "checked": "2026-12-07"
+  },
+  "GSK": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "37733W204",
+   "depositary": "JPM",
+   "program": "LEVEL II",
+   "underlying": "GSK",
+   "checked": "2026-12-07"
+  },
+  "GVDNY": {
+   "ratio": "50:1",
+   "k": 50.0,
+   "cusip": "37636P108",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "GIVN",
+   "checked": "2026-12-07"
+  },
+  "HAGHY": {
+   "ratio": "10 : 1",
+   "k": 10.0,
+   "cusip": "42701C107",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "HAG",
+   "checked": "2026-12-07"
+  },
+  "HALMY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "40637C308",
+   "depositary": "JPM, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "HLMA",
+   "checked": "2026-12-07"
+  },
+  "HCM": {
+   "ratio": "1 : 5",
+   "k": 0.2,
+   "cusip": "44842L103",
+   "depositary": "DB",
+   "program": null,
+   "underlying": "HCM",
+   "checked": "2026-12-07"
+  },
+  "HCMLY": {
+   "ratio": "5:1",
+   "k": 5.0,
+   "cusip": "43475E105",
+   "depositary": "JPM, BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "LHN",
+   "checked": "2026-12-07"
+  },
+  "HCXLY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "43358P102",
+   "depositary": "CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "HSX",
+   "checked": "2026-12-07"
+  },
+  "HDB": {
+   "ratio": "1 : 3",
+   "k": 0.3333333333333333,
+   "cusip": "40415F101",
+   "depositary": "JPM",
+   "program": "LEVEL III",
+   "underlying": "HDFCB",
+   "checked": "2026-12-07"
+  },
+  "HDLMY": {
+   "ratio": "5:1",
+   "k": 5.0,
+   "cusip": "42281P304",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "HEI",
+   "checked": "2026-12-07"
+  },
+  "HEGIY": {
+   "ratio": "1 : 5",
+   "k": 0.2,
+   "cusip": "42551N104",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "1044",
+   "checked": "2026-12-07"
+  },
+  "HEINY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "423012301",
+   "depositary": "DB",
+   "program": "LEVEL I",
+   "underlying": "HEIA",
+   "checked": "2026-12-07"
+  },
+  "HENKY": {
+   "ratio": "4:1",
+   "k": 4.0,
+   "cusip": "42550U109",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "HEN",
+   "checked": "2026-12-07"
+  },
+  "HESAY": {
+   "ratio": "10:1",
+   "k": 10.0,
+   "cusip": "42751Q105",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "RMS",
+   "checked": "2026-12-07"
+  },
+  "HGKGY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "739197200",
+   "depositary": "CITI",
+   "program": "LEVEL I",
+   "underlying": "6",
+   "checked": "2026-12-07"
+  },
+  "HIMX": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "43289P106",
+   "depositary": "JPM",
+   "program": "LEVEL III",
+   "underlying": "3222",
+   "checked": "2026-12-07"
+  },
+  "HKHHY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "423008101",
+   "depositary": "DB",
+   "program": "LEVEL I",
+   "underlying": "HEIO",
+   "checked": "2026-12-07"
+  },
+  "HKSHY": {
+   "ratio": "1 : 20",
+   "k": 0.05,
+   "cusip": "43858X100",
+   "depositary": "BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "45",
+   "checked": "2026-12-07"
+  },
+  "HKTTY": {
+   "ratio": "1 : 20",
+   "k": 0.05,
+   "cusip": "404199101",
+   "depositary": "CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "6823",
+   "checked": "2026-12-07"
+  },
+  "HLN": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "405552100",
+   "depositary": "JPM",
+   "program": "LEVEL III",
+   "underlying": "HLN",
+   "checked": "2026-12-07"
+  },
+  "HMC": {
+   "ratio": "1 : 3",
+   "k": 0.3333333333333333,
+   "cusip": "438128308",
+   "depositary": "CITI",
+   "program": "LEVEL II",
+   "underlying": "7267",
+   "checked": "2026-12-07"
+  },
+  "HNGKY": {
+   "ratio": "1 : 5",
+   "k": 0.2,
+   "cusip": "438581308",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "HKL",
+   "checked": "2026-12-07"
+  },
+  "HNNMY": {
+   "ratio": "5:1",
+   "k": 5.0,
+   "cusip": "425883105",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "HMB",
+   "checked": "2026-12-07"
+  },
+  "HOCPY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "443251103",
+   "depositary": "DB",
+   "program": "LEVEL I",
+   "underlying": "7741",
+   "checked": "2026-12-07"
+  },
+  "HSBC": {
+   "ratio": "1 : 5",
+   "k": 0.2,
+   "cusip": "404280406",
+   "depositary": "BNY",
+   "program": "LEVEL II",
+   "underlying": "HSBA",
+   "checked": "2026-12-07"
+  },
+  "HSQVY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "448103101",
+   "depositary": "CITI",
+   "program": "LEVEL I",
+   "underlying": "HUSQB",
+   "checked": "2026-12-07"
+  },
+  "HTCMY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "43358L101",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "6305",
+   "checked": "2026-12-07"
+  },
+  "HTHIY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "433578507",
+   "depositary": "JPM",
+   "program": "LEVEL I",
+   "underlying": "6501",
+   "checked": "2026-12-07"
+  },
+  "HVRRY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "410693105",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "HNR1",
+   "checked": "2026-12-07"
+  },
+  "HXGBY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "428263107",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "HEXAB",
+   "checked": "2026-12-07"
+  },
+  "IBDRY": {
+   "ratio": "1 : 4",
+   "k": 0.25,
+   "cusip": "450737101",
+   "depositary": "CITI",
+   "program": "LEVEL I",
+   "underlying": "IBE",
+   "checked": "2026-12-07"
+  },
+  "ICAGY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "459348108",
+   "depositary": "DB",
+   "program": "LEVEL I",
+   "underlying": "IAG",
+   "checked": "2026-12-07"
+  },
+  "ICG": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "45828E104",
+   "depositary": "DB",
+   "program": "LEVEL III",
+   "underlying": null,
+   "checked": "2026-12-07"
+  },
+  "IDEXY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "455793109",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "ITX",
+   "checked": "2026-12-07"
+  },
+  "IDKOY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "45166E104",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "5019",
+   "checked": "2026-12-07"
+  },
+  "IFJPY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "45672B305",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "INF",
+   "checked": "2026-12-07"
+  },
+  "IFNNY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "45662N103",
+   "depositary": "CITI",
+   "program": "LEVEL I",
+   "underlying": "IFX",
+   "checked": "2026-12-07"
+  },
+  "IHG": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "45857P806",
+   "depositary": "JPM",
+   "program": "LEVEL II",
+   "underlying": "IHG LN",
+   "checked": "2026-12-07"
+  },
+  "IKTSY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "461130106",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "ITRK",
+   "checked": "2026-12-07"
+  },
+  "IMBBY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "45262P102",
+   "depositary": "JPM",
+   "program": "LEVEL I",
+   "underlying": "IMB",
+   "checked": "2026-12-07"
+  },
+  "IMIUY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "44969D306",
+   "depositary": "JPM, CITI",
+   "program": "LEVEL I",
+   "underlying": "IMI",
+   "checked": "2026-12-07"
+  },
+  "INDFY": {
+   "ratio": "1 : 50",
+   "k": 0.02,
+   "cusip": "45577A105",
+   "depositary": "BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "IFAR",
+   "checked": "2026-12-07"
+  },
+  "INFY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "456788108",
+   "depositary": "DB",
+   "program": "LEVEL II",
+   "underlying": "INFO",
+   "checked": "2026-12-07"
+  },
+  "ING": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "456837103",
+   "depositary": "JPM",
+   "program": "LEVEL III",
+   "underlying": "INGA",
+   "checked": "2026-12-07"
+  },
+  "IPSEY": {
+   "ratio": "4:1",
+   "k": 4.0,
+   "cusip": "462629205",
+   "depositary": "DB",
+   "program": "LEVEL I",
+   "underlying": "IPN",
+   "checked": "2026-12-07"
+  },
+  "IPXHY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "45790H101",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "1605",
+   "checked": "2026-12-07"
+  },
+  "ISNPY": {
+   "ratio": "1 : 6",
+   "k": 0.16666666666666666,
+   "cusip": "46115H107",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "ISP",
+   "checked": "2026-12-07"
+  },
+  "ISUZY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "465254209",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "7202",
+   "checked": "2026-12-07"
+  },
+  "ITHEY": {
+   "ratio": "1 : 4",
+   "k": 0.25,
+   "cusip": "46568F103",
+   "depositary": "JPM",
+   "program": "LEVEL I",
+   "underlying": "ITH LN",
+   "checked": "2026-12-07"
+  },
+  "ITVPY": {
+   "ratio": "1 : 10",
+   "k": 0.1,
+   "cusip": "45069P107",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "ITV",
+   "checked": "2026-12-07"
+  },
+  "IX": {
+   "ratio": "1 : 5",
+   "k": 0.2,
+   "cusip": "686330101",
+   "depositary": "CITI",
+   "program": "LEVEL II",
+   "underlying": "8591",
+   "checked": "2026-12-07"
+  },
+  "JAPAY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "471105205",
+   "depositary": "JPM, BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "2914",
+   "checked": "2026-12-07"
+  },
+  "JAPSY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "471038109",
+   "depositary": "JPM, BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "9201",
+   "checked": "2026-12-07"
+  },
+  "JCYGY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "47110M208",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "JCNC SP",
+   "checked": "2026-12-07"
+  },
+  "JDSPY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "46618Q109",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "JD LN",
+   "checked": "2026-12-07"
+  },
+  "JMHLY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "471115402",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "JM",
+   "checked": "2026-12-07"
+  },
+  "JPDYY": {
+   "ratio": "1:10",
+   "k": 0.1,
+   "cusip": "471054205",
+   "depositary": "JPM, CITI",
+   "program": "LEVEL I",
+   "underlying": "6740",
+   "checked": "2026-12-07"
+  },
+  "JPPHY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "47109W100",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "6178",
+   "checked": "2026-12-07"
+  },
+  "JPXGY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "471059105",
+   "depositary": "JPM, BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "8697",
+   "checked": "2026-12-07"
+  },
+  "JRONY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "476493101",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "JMT",
+   "checked": "2026-12-07"
+  },
+  "JSAIY": {
+   "ratio": "1 : 4",
+   "k": 0.25,
+   "cusip": "466249208",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "SBRY",
+   "checked": "2026-12-07"
+  },
+  "JVCZY": {
+   "ratio": "1 : 4",
+   "k": 0.25,
+   "cusip": "46636X102",
+   "depositary": "BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "6632",
+   "checked": "2026-12-07"
+  },
+  "JXHLY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "29279T109",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "5020.T",
+   "checked": "2026-12-07"
+  },
+  "KAEPY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "484602305",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "9503",
+   "checked": "2026-12-07"
+  },
+  "KB": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "48241A105",
+   "depositary": "JPM",
+   "program": "LEVEL II",
+   "underlying": "105560",
+   "checked": "2026-12-07"
+  },
+  "KBCSY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "48241F104",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "KBC",
+   "checked": "2026-12-07"
+  },
+  "KDDIY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "48667L106",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "9433",
+   "checked": "2026-12-07"
+  },
+  "KEP": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "500631106",
+   "depositary": "CITI",
+   "program": "LEVEL III",
+   "underlying": "015760",
+   "checked": "2026-12-07"
+  },
+  "KGFHY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "495724403",
+   "depositary": "CITI",
+   "program": "LEVEL I",
+   "underlying": "KGF",
+   "checked": "2026-12-07"
+  },
+  "KGSPY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "496402108",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "KSP",
+   "checked": "2026-12-07"
+  },
+  "KHNGY": {
+   "ratio": "5:1",
+   "k": 5.0,
+   "cusip": "501187108",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "KNIN",
+   "checked": "2026-12-07"
+  },
+  "KIGRY": {
+   "ratio": "4:1",
+   "k": 4.0,
+   "cusip": "497216101",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "KGX",
+   "checked": "2026-12-07"
+  },
+  "KKPNY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "780641205",
+   "depositary": "DB",
+   "program": "LEVEL I",
+   "underlying": "KPN",
+   "checked": "2026-12-07"
+  },
+  "KLYCY": {
+   "ratio": "1 : 10",
+   "k": 0.1,
+   "cusip": "50126A101",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "135",
+   "checked": "2026-12-07"
+  },
+  "KMTUY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "500458401",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "6301",
+   "checked": "2026-12-07"
+  },
+  "KNCAY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "50048B104",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "4902",
+   "checked": "2026-12-07"
+  },
+  "KNRRY": {
+   "ratio": "4 : 1",
+   "k": 4.0,
+   "cusip": "499180107",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "KBX GR",
+   "checked": "2026-12-07"
+  },
+  "KOTMY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "500275102",
+   "depositary": "JPM, BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "7276",
+   "checked": "2026-12-07"
+  },
+  "KPELY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "492051305",
+   "depositary": "CITI",
+   "program": "LEVEL I",
+   "underlying": "KEP",
+   "checked": "2026-12-07"
+  },
+  "KRYAY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "492460100",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "KYG",
+   "checked": "2026-12-07"
+  },
+  "KSRYY": {
+   "ratio": "5:1",
+   "k": 5.0,
+   "cusip": "500679105",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "4922",
+   "checked": "2026-12-07"
+  },
+  "KT": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "48268K101",
+   "depositary": "CITI",
+   "program": "LEVEL II",
+   "underlying": "030200",
+   "checked": "2026-12-07"
+  },
+  "KURRY": {
+   "ratio": "1 : 3",
+   "k": 0.3333333333333333,
+   "cusip": "50127R103",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "3405",
+   "checked": "2026-12-07"
+  },
+  "LGGNY": {
+   "ratio": "1 : 5",
+   "k": 0.2,
+   "cusip": "52463H103",
+   "depositary": "DB",
+   "program": "LEVEL I",
+   "underlying": "LGEN",
+   "checked": "2026-12-07"
+  },
+  "LGRDY": {
+   "ratio": "5:1",
+   "k": 5.0,
+   "cusip": "524671104",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "LR",
+   "checked": "2026-12-07"
+  },
+  "LNFGY": {
+   "ratio": "10 : 1",
+   "k": 10.0,
+   "cusip": "536205107",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": null,
+   "checked": "2026-12-07"
+  },
+  "LNVGY": {
+   "ratio": "1 : 20",
+   "k": 0.05,
+   "cusip": "526250105",
+   "depositary": "CITI",
+   "program": "LEVEL I",
+   "underlying": "992",
+   "checked": "2026-12-07"
+  },
+  "LOTBY": {
+   "ratio": "100:1",
+   "k": 100.0,
+   "cusip": "54569X107",
+   "depositary": "CITI",
+   "program": "LEVEL I",
+   "underlying": "LOTB",
+   "checked": "2026-12-07"
+  },
+  "LPL": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "50186V102",
+   "depositary": "CITI",
+   "program": "LEVEL III",
+   "underlying": "034220",
+   "checked": "2026-12-07"
+  },
+  "LRLCY": {
+   "ratio": "5:1",
+   "k": 5.0,
+   "cusip": "502117203",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "OR",
+   "checked": "2026-12-07"
+  },
+  "LVMUY": {
+   "ratio": "5:1",
+   "k": 5.0,
+   "cusip": "502441306",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "MC",
+   "checked": "2026-12-07"
+  },
+  "LYG": {
+   "ratio": "1 : 4",
+   "k": 0.25,
+   "cusip": "539439109",
+   "depositary": "BNY",
+   "program": "LEVEL II",
+   "underlying": "LLOY",
+   "checked": "2026-12-07"
+  },
+  "LZAGY": {
+   "ratio": "10:1",
+   "k": 10.0,
+   "cusip": "54338V101",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "LONN",
+   "checked": "2026-12-07"
+  },
+  "MAHLY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "58502T107",
+   "depositary": "BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "7459",
+   "checked": "2026-12-07"
+  },
+  "MAKSY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "570912105",
+   "depositary": "DB",
+   "program": "LEVEL I",
+   "underlying": "MKS",
+   "checked": "2026-12-07"
+  },
+  "MARUY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "573810207",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "8002",
+   "checked": "2026-12-07"
+  },
+  "MAURY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "573814308",
+   "depositary": "JPM, BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "8252",
+   "checked": "2026-12-07"
+  },
+  "MBGYY": {
+   "ratio": "4 : 1",
+   "k": 4.0,
+   "cusip": "233825207",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "DAI GR",
+   "checked": "2026-12-07"
+  },
+  "MEJHY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "585265101",
+   "depositary": "JPM, BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "2269",
+   "checked": "2026-12-07"
+  },
+  "MFG": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "60687Y109",
+   "depositary": "BNY",
+   "program": "LEVEL II",
+   "underlying": "8411",
+   "checked": "2026-12-07"
+  },
+  "MGDDY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "59410T106",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "ML",
+   "checked": "2026-12-07"
+  },
+  "MHGVY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "624678108",
+   "depositary": "CITI",
+   "program": "LEVEL II",
+   "underlying": "MHG",
+   "checked": "2026-12-07"
+  },
+  "MITEY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "606783207",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "8802",
+   "checked": "2026-12-07"
+  },
+  "MITSY": {
+   "ratio": "1 : 20",
+   "k": 0.05,
+   "cusip": "606827202",
+   "depositary": "CITI",
+   "program": "LEVEL I",
+   "underlying": "8031",
+   "checked": "2026-12-07"
+  },
+  "MITUY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "606836104",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "4183",
+   "checked": "2026-12-07"
+  },
+  "MKKGY": {
+   "ratio": "5:1",
+   "k": 5.0,
+   "cusip": "589339209",
+   "depositary": "DB",
+   "program": "LEVEL I",
+   "underlying": "MRK GR",
+   "checked": "2026-12-07"
+  },
+  "MONDY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "60921V200",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "MNDI",
+   "checked": "2026-12-07"
+  },
+  "MONRY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "60919T100",
+   "depositary": "JPM, BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "MONC",
+   "checked": "2026-12-07"
+  },
+  "MPFRY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "565100104",
+   "depositary": "JPM, BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "MAP",
+   "checked": "2026-12-07"
+  },
+  "MROSY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "585563109",
+   "depositary": "JPM, BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "MRO",
+   "checked": "2026-12-07"
+  },
+  "MSADY": {
+   "ratio": "1:1",
+   "k": 1.0,
+   "cusip": "553491101",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "8725",
+   "checked": "2026-12-07"
+  },
+  "MT": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "03938L203",
+   "depositary": "CITI",
+   "program": "LEVEL II",
+   "underlying": "MT",
+   "checked": "2026-12-07"
+  },
+  "MTLHY": {
+   "ratio": "1 : 5",
+   "k": 0.2,
+   "cusip": "606763100",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "4188",
+   "checked": "2026-12-07"
+  },
+  "MTUAY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "62473G102",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "MTX",
+   "checked": "2026-12-07"
+  },
+  "MUFG": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "606822104",
+   "depositary": "BNY",
+   "program": "LEVEL II",
+   "underlying": "8306",
+   "checked": "2026-12-07"
+  },
+  "MURGY": {
+   "ratio": "10:1",
+   "k": 10.0,
+   "cusip": "626188106",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "MUV2",
+   "checked": "2026-12-07"
+  },
+  "MZDAY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "578787103",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "7261",
+   "checked": "2026-12-07"
+  },
+  "NABZY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "632525408",
+   "depositary": "DB",
+   "program": "LEVEL I",
+   "underlying": "NAB",
+   "checked": "2026-12-07"
+  },
+  "NDEKY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "654802206",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "6988",
+   "checked": "2026-12-07"
+  },
+  "NEO": {
+   "ratio": "1 : 5",
+   "k": 0.2,
+   "cusip": "64046D103",
+   "depositary": "CITI",
+   "program": "144A",
+   "underlying": "3576",
+   "checked": "2026-12-07"
+  },
+  "NGG": {
+   "ratio": "1 : 5",
+   "k": 0.2,
+   "cusip": "636274409",
+   "depositary": "BNY",
+   "program": "LEVEL II",
+   "underlying": "NG/ LN",
+   "checked": "2026-12-07"
+  },
+  "NGLOY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "03485P409",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "AAL",
+   "checked": "2026-12-07"
+  },
+  "NHNKY": {
+   "ratio": "1:1",
+   "k": 1.0,
+   "cusip": "65412C108",
+   "depositary": "JPM, BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "6849",
+   "checked": "2026-12-07"
+  },
+  "NHYDY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "656531605",
+   "depositary": "JPM",
+   "program": "LEVEL I",
+   "underlying": "NHY",
+   "checked": "2026-12-07"
+  },
+  "NICE": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "653656108",
+   "depositary": "JPM",
+   "program": "LEVEL II",
+   "underlying": "NICE",
+   "checked": "2026-12-07"
+  },
+  "NIFCY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "654101203",
+   "depositary": "BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "7988",
+   "checked": "2026-12-07"
+  },
+  "NINOY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "654111202",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "7731",
+   "checked": "2026-12-07"
+  },
+  "NMR": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "65535H208",
+   "depositary": "BNY",
+   "program": "LEVEL II",
+   "underlying": "8604",
+   "checked": "2026-12-07"
+  },
+  "NNGRY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "629334103",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "NN NA",
+   "checked": "2026-12-07"
+  },
+  "NOK": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "654902204",
+   "depositary": "CITI",
+   "program": "LEVEL III",
+   "underlying": "NOKIA",
+   "checked": "2026-12-07"
+  },
+  "NPKYY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "654573104",
+   "depositary": "BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "4272",
+   "checked": "2026-12-07"
+  },
+  "NPNYY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "654633304",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "9101",
+   "checked": "2026-12-07"
+  },
+  "NPPNY": {
+   "ratio": "4:1",
+   "k": 4.0,
+   "cusip": "65461U108",
+   "depositary": "CITI",
+   "program": "LEVEL I",
+   "underlying": "4516 JP",
+   "checked": "2026-12-07"
+  },
+  "NRILY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "65538C206",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "4307",
+   "checked": "2026-12-07"
+  },
+  "NRKBY": {
+   "ratio": "5:1",
+   "k": 5.0,
+   "cusip": "62915V105",
+   "depositary": "BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "NKT",
+   "checked": "2026-12-07"
+  },
+  "NRXXY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "655572105",
+   "depositary": "CITI",
+   "program": "LEVEL I",
+   "underlying": "NDX1",
+   "checked": "2026-12-07"
+  },
+  "NSANY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "654744408",
+   "depositary": "JPM",
+   "program": "LEVEL I",
+   "underlying": "7201",
+   "checked": "2026-12-07"
+  },
+  "NSRGY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "641069406",
+   "depositary": "CITI",
+   "program": "LEVEL I",
+   "underlying": "NESN",
+   "checked": "2026-12-07"
+  },
+  "NTES": {
+   "ratio": "1 : 25",
+   "k": 0.04,
+   "cusip": "64110W102",
+   "depositary": "BNY",
+   "program": "LEVEL III",
+   "underlying": "1252Z",
+   "checked": "2026-12-07"
+  },
+  "NTOIY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "64104Y106",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "NESTE",
+   "checked": "2026-12-07"
+  },
+  "NTTYY": {
+   "ratio": "1 : 25",
+   "k": 0.04,
+   "cusip": "654624105",
+   "depositary": "JPM",
+   "program": "LEVEL II",
+   "underlying": "9432",
+   "checked": "2026-12-07"
+  },
+  "NVO": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "670100205",
+   "depositary": "JPM",
+   "program": "LEVEL III",
+   "underlying": "NOVOB",
+   "checked": "2026-12-07"
+  },
+  "NVS": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "66987V109",
+   "depositary": "JPM",
+   "program": "LEVEL II",
+   "underlying": "NOVN",
+   "checked": "2026-12-07"
+  },
+  "NVZMY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "670108109",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "NZYMB",
+   "checked": "2026-12-07"
+  },
+  "NWG": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "639057207",
+   "depositary": "BNY",
+   "program": "LEVEL II",
+   "underlying": "RBS",
+   "checked": "2026-12-07"
+  },
+  "NWSGY": {
+   "ratio": "1 : 10",
+   "k": 0.1,
+   "cusip": "62948T101",
+   "depositary": "DB",
+   "program": "LEVEL I",
+   "underlying": "659",
+   "checked": "2026-12-07"
+  },
+  "NXGPY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "65337A104",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "NXT",
+   "checked": "2026-12-07"
+  },
+  "OCDDY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "674488101",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "OCDO",
+   "checked": "2026-12-07"
+  },
+  "OJIPY": {
+   "ratio": "1 : 10",
+   "k": 0.1,
+   "cusip": "678123100",
+   "depositary": "BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "3861",
+   "checked": "2026-12-07"
+  },
+  "OLCLY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "68620X104",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "4661",
+   "checked": "2026-12-07"
+  },
+  "OMRNY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "682151303",
+   "depositary": "JPM",
+   "program": "LEVEL I",
+   "underlying": "6645",
+   "checked": "2026-12-07"
+  },
+  "OMVKY": {
+   "ratio": "4 : 1",
+   "k": 4.0,
+   "cusip": "670875509",
+   "depositary": "JPM",
+   "program": "LEVEL I",
+   "underlying": "OMV",
+   "checked": "2026-12-07"
+  },
+  "OPHLY": {
+   "ratio": "3:1",
+   "k": 3.0,
+   "cusip": "682736103",
+   "depositary": "JPM, BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "4528",
+   "checked": "2026-12-07"
+  },
+  "OPRA": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "68373M107",
+   "depositary": "BNY",
+   "program": "LEVEL III",
+   "underlying": "1639729D NO",
+   "checked": "2026-12-07"
+  },
+  "ORANY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "684060106",
+   "depositary": "BNY",
+   "program": "LEVEL III",
+   "underlying": "ORA",
+   "checked": "2026-12-07"
+  },
+  "ORINY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "68628Y104",
+   "depositary": "JPM, BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "ORNBV",
+   "checked": "2026-12-07"
+  },
+  "ORKLY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "686331109",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "ORK",
+   "checked": "2026-12-07"
+  },
+  "OROVY": {
+   "ratio": "1 : 5",
+   "k": 0.2,
+   "cusip": "68620F103",
+   "depositary": "BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "316",
+   "checked": "2026-12-07"
+  },
+  "OSGSY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "687739102",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "9532",
+   "checked": "2026-12-07"
+  },
+  "OTSKY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "689164101",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "4578",
+   "checked": "2026-12-07"
+  },
+  "OVCHY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "690333109",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "OCBC",
+   "checked": "2026-12-07"
+  },
+  "PBR": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "71654V408",
+   "depositary": "JPM",
+   "program": "LEVEL III",
+   "underlying": "PETR3",
+   "checked": "2026-12-07"
+  },
+  "PCCWY": {
+   "ratio": "1 : 10",
+   "k": 0.1,
+   "cusip": "70454G207",
+   "depositary": "CITI",
+   "program": "LEVEL I",
+   "underlying": "8",
+   "checked": "2026-12-07"
+  },
+  "PCFBY": {
+   "ratio": "1 : 20",
+   "k": 0.05,
+   "cusip": "69402P103",
+   "depositary": "BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "2343",
+   "checked": "2026-12-07"
+  },
+  "PDD": {
+   "ratio": "1 : 4",
+   "k": 0.25,
+   "cusip": "722304102",
+   "depositary": "DB",
+   "program": "LEVEL III",
+   "underlying": null,
+   "checked": "2026-12-07"
+  },
+  "PGENY": {
+   "ratio": "4:1",
+   "k": 4.0,
+   "cusip": "721006104",
+   "depositary": "BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "7956",
+   "checked": "2026-12-07"
+  },
+  "PHG": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "500472303",
+   "depositary": "DB",
+   "program": "LEVEL III",
+   "underlying": "PHIA",
+   "checked": "2026-12-07"
+  },
+  "PKX": {
+   "ratio": "4:1",
+   "k": 4.0,
+   "cusip": "693483109",
+   "depositary": "CITI",
+   "program": "LEVEL III",
+   "underlying": "005490",
+   "checked": "2026-12-07"
+  },
+  "PNDRY": {
+   "ratio": "8 : 1",
+   "k": 8.0,
+   "cusip": "698341302",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "PNDORA",
+   "checked": "2026-12-07"
+  },
+  "PPRUY": {
+   "ratio": "10:1",
+   "k": 10.0,
+   "cusip": "492089107",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "KER",
+   "checked": "2026-12-07"
+  },
+  "PRDSY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "73942H100",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "1913",
+   "checked": "2026-12-07"
+  },
+  "PRNDY": {
+   "ratio": "5:1",
+   "k": 5.0,
+   "cusip": "714264306",
+   "depositary": "JPM",
+   "program": "LEVEL I",
+   "underlying": "RI",
+   "checked": "2026-12-07"
+  },
+  "PROSY": {
+   "ratio": "5 : 1",
+   "k": 5.0,
+   "cusip": "74365P108",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "PRX",
+   "checked": "2026-12-07"
+  },
+  "PRYMY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "74440L106",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "PRY",
+   "checked": "2026-12-07"
+  },
+  "PSMMY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "715318101",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "PSN",
+   "checked": "2026-12-07"
+  },
+  "PSO": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "705015105",
+   "depositary": "JPM",
+   "program": "LEVEL II",
+   "underlying": "PSON",
+   "checked": "2026-12-07"
+  },
+  "PSTEY": {
+   "ratio": "2 : 1",
+   "k": 2.0,
+   "cusip": "73752P101",
+   "depositary": "JPM",
+   "program": "LEVEL I",
+   "underlying": "PST",
+   "checked": "2026-12-07"
+  },
+  "PUBGY": {
+   "ratio": "4:1",
+   "k": 4.0,
+   "cusip": "74463M106",
+   "depositary": "JPM",
+   "program": "LEVEL I",
+   "underlying": "PUB",
+   "checked": "2026-12-07"
+  },
+  "PUK": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "74435K204",
+   "depositary": "CITI",
+   "program": "LEVEL II",
+   "underlying": "PRU",
+   "checked": "2026-12-07"
+  },
+  "RAIFY": {
+   "ratio": "4 : 1",
+   "k": 4.0,
+   "cusip": "750732109",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "RBI",
+   "checked": "2026-12-07"
+  },
+  "RANJY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "75279Q108",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "RAND",
+   "checked": "2026-12-07"
+  },
+  "RBGLY": {
+   "ratio": "5:1",
+   "k": 5.0,
+   "cusip": "756255303",
+   "depositary": "JPM",
+   "program": "LEVEL I",
+   "underlying": "RKT",
+   "checked": "2026-12-07"
+  },
+  "RDEIY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "756568101",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "REE",
+   "checked": "2026-12-07"
+  },
+  "REAL": {
+   "ratio": "1 : 4",
+   "k": 0.25,
+   "cusip": "756063400",
+   "depositary": "BNY",
+   "program": "REGS",
+   "underlying": "2379",
+   "checked": "2026-12-07"
+  },
+  "RELX": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "759530108",
+   "depositary": "CITI",
+   "program": "LEVEL II",
+   "underlying": "REL",
+   "checked": "2026-12-07"
+  },
+  "REMYY": {
+   "ratio": "10:1",
+   "k": 10.0,
+   "cusip": "759655103",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "RCO",
+   "checked": "2026-12-07"
+  },
+  "REPYY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "76026T205",
+   "depositary": "DB",
+   "program": "LEVEL I",
+   "underlying": "REP",
+   "checked": "2026-12-07"
+  },
+  "RHHBY": {
+   "ratio": "8:1",
+   "k": 8.0,
+   "cusip": "771195104",
+   "depositary": "JPM",
+   "program": "LEVEL I",
+   "underlying": "ROP",
+   "checked": "2026-12-07"
+  },
+  "RICFY": {
+   "ratio": "4 : 1",
+   "k": 4.0,
+   "cusip": "75625l100",
+   "depositary": "CITI",
+   "program": "LEVEL I",
+   "underlying": "REC",
+   "checked": "2026-12-07"
+  },
+  "RICOY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "765658307",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "7752",
+   "checked": "2026-12-07"
+  },
+  "RIO": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "767204100",
+   "depositary": "JPM",
+   "program": "LEVEL II",
+   "underlying": "RIO",
+   "checked": "2026-12-07"
+  },
+  "RKUNY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "75102W108",
+   "depositary": "JPM",
+   "program": "LEVEL I",
+   "underlying": "4755",
+   "checked": "2026-12-07"
+  },
+  "RNECY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "75972B101",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "6723",
+   "checked": "2026-12-07"
+  },
+  "RNLSY": {
+   "ratio": "5:1",
+   "k": 5.0,
+   "cusip": "759673403",
+   "depositary": "JPM, BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "RNO",
+   "checked": "2026-12-07"
+  },
+  "RNMBY": {
+   "ratio": "5:1",
+   "k": 5.0,
+   "cusip": "76206K107",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "RHM",
+   "checked": "2026-12-07"
+  },
+  "ROHCY": {
+   "ratio": "1:1",
+   "k": 1.0,
+   "cusip": "775376106",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "6963",
+   "checked": "2026-12-07"
+  },
+  "RTO": {
+   "ratio": "1 : 5",
+   "k": 0.2,
+   "cusip": "760125104",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "RTO",
+   "checked": "2026-12-07"
+  },
+  "RWEOY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "74975E303",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "RWE",
+   "checked": "2026-12-07"
+  },
+  "RXEEY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "761681105",
+   "depositary": "JPM, BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "RXL",
+   "checked": "2026-12-07"
+  },
+  "RYAAY": {
+   "ratio": "1 : 5",
+   "k": 0.2,
+   "cusip": "783513203",
+   "depositary": "BNY",
+   "program": "LEVEL II",
+   "underlying": "RYA",
+   "checked": "2026-12-07"
+  },
+  "RYCEY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "775781206",
+   "depositary": "JPM",
+   "program": "LEVEL I",
+   "underlying": "RR/",
+   "checked": "2026-12-07"
+  },
+  "RYKKY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "78392U105",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "7453",
+   "checked": "2026-12-07"
+  },
+  "SAFRY": {
+   "ratio": "4:1",
+   "k": 4.0,
+   "cusip": "786584102",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "SAF",
+   "checked": "2026-12-07"
+  },
+  "SAN": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "05964H105",
+   "depositary": "CITI",
+   "program": "LEVEL III",
+   "underlying": "SAN",
+   "checked": "2026-12-07"
+  },
+  "SAP": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "803054204",
+   "depositary": "DB",
+   "program": "LEVEL II",
+   "underlying": "SAP",
+   "checked": "2026-12-07"
+  },
+  "SAUHY": {
+   "ratio": "10:1",
+   "k": 10.0,
+   "cusip": "86317T103",
+   "depositary": "JPM, BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "STMN",
+   "checked": "2026-12-07"
+  },
+  "SAXPY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "79588J102",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "SAMAS",
+   "checked": "2026-12-07"
+  },
+  "SBGSY": {
+   "ratio": "5:1",
+   "k": 5.0,
+   "cusip": "80687P106",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "SU",
+   "checked": "2026-12-07"
+  },
+  "SBSNY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "806662102",
+   "depositary": "BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "SCHA",
+   "checked": "2026-12-07"
+  },
+  "SCBFY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "853254100",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL 1",
+   "underlying": "STAN LN",
+   "checked": "2026-12-07"
+  },
+  "SCCTY": {
+   "ratio": "2 : 1",
+   "k": 2.0,
+   "cusip": "81064H105",
+   "depositary": "JPM, CITI",
+   "program": "LEVEL I",
+   "underlying": "G24",
+   "checked": "2026-12-07"
+  },
+  "SCGLY": {
+   "ratio": "5:1",
+   "k": 5.0,
+   "cusip": "83364L109",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "GLE",
+   "checked": "2026-12-07"
+  },
+  "SCMWY": {
+   "ratio": "10 : 1",
+   "k": 10.0,
+   "cusip": "871013108",
+   "depositary": "DB",
+   "program": "LEVEL I",
+   "underlying": "SCMN",
+   "checked": "2026-12-07"
+  },
+  "SCTBY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "81373F105",
+   "depositary": "BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "SECUB",
+   "checked": "2026-12-07"
+  },
+  "SDVKY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "800212201",
+   "depositary": "DB",
+   "program": "LEVEL I",
+   "underlying": "SAND",
+   "checked": "2026-12-07"
+  },
+  "SE": {
+   "ratio": "1:1",
+   "k": 1.0,
+   "cusip": "81141R100",
+   "depositary": "BNY",
+   "program": "LEVEL III",
+   "underlying": null,
+   "checked": "2026-12-07"
+  },
+  "SEKEY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "81603X108",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "6724",
+   "checked": "2026-12-07"
+  },
+  "SEOAY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "86210M106",
+   "depositary": "CITI",
+   "program": "LEVEL I",
+   "underlying": "STERV",
+   "checked": "2026-12-07"
+  },
+  "SFTBY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "83404D109",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "9984",
+   "checked": "2026-12-07"
+  },
+  "SGAMY": {
+   "ratio": "4:1",
+   "k": 4.0,
+   "cusip": "815794102",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "6460",
+   "checked": "2026-12-07"
+  },
+  "SGAPY": {
+   "ratio": "1 : 10",
+   "k": 0.1,
+   "cusip": "82929R304",
+   "depositary": "CITI",
+   "program": "LEVEL I",
+   "underlying": "ST",
+   "checked": "2026-12-07"
+  },
+  "SGHIY": {
+   "ratio": "1 : 10",
+   "k": 0.1,
+   "cusip": "81943M101",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "363",
+   "checked": "2026-12-07"
+  },
+  "SGIOY": {
+   "ratio": "2 : 1",
+   "k": 2.0,
+   "cusip": "824667109",
+   "depositary": "JPM, BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "4507",
+   "checked": "2026-12-07"
+  },
+  "SGPYY": {
+   "ratio": "1 : 4",
+   "k": 0.25,
+   "cusip": "78663S201",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "SGE",
+   "checked": "2026-12-07"
+  },
+  "SGSOY": {
+   "ratio": "10:1",
+   "k": 10.0,
+   "cusip": "818800104",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "SGSN",
+   "checked": "2026-12-07"
+  },
+  "SHALY": {
+   "ratio": "1 : 20",
+   "k": 0.05,
+   "cusip": "81942Q103",
+   "depositary": "JPM",
+   "program": "LEVEL I",
+   "underlying": "69",
+   "checked": "2026-12-07"
+  },
+  "SHCAY": {
+   "ratio": "4 : 1",
+   "k": 4.0,
+   "cusip": "819882309",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "6753",
+   "checked": "2026-12-07"
+  },
+  "SHECY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "824551105",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "4063",
+   "checked": "2026-12-07"
+  },
+  "SHEL": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "780259305",
+   "depositary": "JPM",
+   "program": "LEVEL II",
+   "underlying": "SHEL",
+   "checked": "2026-12-07"
+  },
+  "SHG": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "824596100",
+   "depositary": "CITI",
+   "program": "LEVEL II",
+   "underlying": "055550",
+   "checked": "2026-12-07"
+  },
+  "SHWDY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "825384209",
+   "depositary": "BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "4004 JP",
+   "checked": "2026-12-07"
+  },
+  "SIEGY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "826197501",
+   "depositary": "DB",
+   "program": "LEVEL II",
+   "underlying": "SIE",
+   "checked": "2026-12-07"
+  },
+  "SIETY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "23292C102",
+   "depositary": "BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "DIE",
+   "checked": "2026-12-07"
+  },
+  "SIMO": {
+   "ratio": "1 : 4",
+   "k": 0.25,
+   "cusip": "82706C108",
+   "depositary": "BNY",
+   "program": "LEVEL II",
+   "underlying": "SIMTCZ",
+   "checked": "2026-12-07"
+  },
+  "SINGY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "82930C106",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "SIA",
+   "checked": "2026-12-07"
+  },
+  "SKBSY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "830561205",
+   "depositary": "JPM",
+   "program": "LEVEL I",
+   "underlying": "SKAB",
+   "checked": "2026-12-07"
+  },
+  "SKFRY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "784375404",
+   "depositary": "CITI",
+   "program": "LEVEL I",
+   "underlying": "SKFB",
+   "checked": "2026-12-07"
+  },
+  "SKHSY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "816078307",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "1928",
+   "checked": "2026-12-07"
+  },
+  "SKHY": {
+   "ratio": "10 : 1",
+   "k": 10.0,
+   "cusip": "78392B206",
+   "depositary": "CITI",
+   "program": "LEVEL III",
+   "underlying": "000660",
+   "checked": "2026-12-07"
+  },
+  "SKSUY": {
+   "ratio": "1 : 5",
+   "k": 0.2,
+   "cusip": "81607R107",
+   "depositary": "BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "4204",
+   "checked": "2026-12-07"
+  },
+  "SLFPY": {
+   "ratio": "1 : 4",
+   "k": 0.25,
+   "cusip": "00108N100",
+   "depositary": "BNY, DB",
+   "program": "LEVEL I",
+   "underlying": "SL/",
+   "checked": "2026-12-07"
+  },
+  "SMBMY": {
+   "ratio": "1 : 10",
+   "k": 0.1,
+   "cusip": "81662J107",
+   "depositary": "BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "SMM",
+   "checked": "2026-12-07"
+  },
+  "SMERY": {
+   "ratio": "5 : 1",
+   "k": 5.0,
+   "cusip": "82621A203",
+   "depositary": "CITI",
+   "program": "LEVEL I",
+   "underlying": "ENR GR",
+   "checked": "2026-12-07"
+  },
+  "SMFG": {
+   "ratio": "5 : 3",
+   "k": 1.6666666666666667,
+   "cusip": "86562M209",
+   "depositary": "CITI",
+   "program": "LEVEL II",
+   "underlying": "8316",
+   "checked": "2026-12-07"
+  },
+  "SMGZY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "83238P203",
+   "depositary": "JPM",
+   "program": "LEVEL I",
+   "underlying": "SMIN",
+   "checked": "2026-12-07"
+  },
+  "SMMNY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "82622J104",
+   "depositary": "JPM, BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "SHL GR",
+   "checked": "2026-12-07"
+  },
+  "SMMYY": {
+   "ratio": "4 : 1",
+   "k": 4.0,
+   "cusip": "86563T104",
+   "depositary": "JPM, BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "5713",
+   "checked": "2026-12-07"
+  },
+  "SMPNY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "83540J101",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "8630",
+   "checked": "2026-12-07"
+  },
+  "SMSMY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "829160100",
+   "depositary": "BNY",
+   "program": "LEVEL II",
+   "underlying": "SGM",
+   "checked": "2026-12-07"
+  },
+  "SMTOY": {
+   "ratio": "2 : 1",
+   "k": 2.0,
+   "cusip": "865617203",
+   "depositary": "JPM, BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "5802",
+   "checked": "2026-12-07"
+  },
+  "SNMRY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "78460A106",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "SRG IM",
+   "checked": "2026-12-07"
+  },
+  "SNN": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "83175M205",
+   "depositary": "JPM",
+   "program": "LEVEL II",
+   "underlying": "SN/",
+   "checked": "2026-12-07"
+  },
+  "SNPHY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "80287P100",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "4536",
+   "checked": "2026-12-07"
+  },
+  "SNY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "80105N105",
+   "depositary": "JPM",
+   "program": "LEVEL II",
+   "underlying": "SAN",
+   "checked": "2026-12-07"
+  },
+  "SOMMY": {
+   "ratio": "1 : 5",
+   "k": 0.2,
+   "cusip": "865612105",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "4005",
+   "checked": "2026-12-07"
+  },
+  "SONVY": {
+   "ratio": "5:1",
+   "k": 5.0,
+   "cusip": "83569C102",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "SOON",
+   "checked": "2026-12-07"
+  },
+  "SONY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "835699307",
+   "depositary": "JPM",
+   "program": "LEVEL II",
+   "underlying": "6758",
+   "checked": "2026-12-07"
+  },
+  "SOUHY": {
+   "ratio": "1 : 5",
+   "k": 0.2,
+   "cusip": "84473L105",
+   "depositary": "CITI",
+   "program": "LEVEL I",
+   "underlying": "S32",
+   "checked": "2026-12-07"
+  },
+  "SPIIY": {
+   "ratio": "4 : 1",
+   "k": 4.0,
+   "cusip": "847939105",
+   "depositary": "JPM, BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "SPIE FP",
+   "checked": "2026-12-07"
+  },
+  "SPKOY": {
+   "ratio": "1 : 40",
+   "k": 0.025,
+   "cusip": "82934W207",
+   "depositary": "BNY, DB",
+   "program": "LEVEL I",
+   "underlying": "934",
+   "checked": "2026-12-07"
+  },
+  "SPSTY": {
+   "ratio": "1 : 20",
+   "k": 0.05,
+   "cusip": "82929N105",
+   "depositary": "BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "SPOST",
+   "checked": "2026-12-07"
+  },
+  "SPXCY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "82929W105",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "SGX SP",
+   "checked": "2026-12-07"
+  },
+  "SPXSY": {
+   "ratio": "2 : 1",
+   "k": 2.0,
+   "cusip": "84857N107",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "SPX",
+   "checked": "2026-12-07"
+  },
+  "SRTOY": {
+   "ratio": "10 : 1",
+   "k": 10.0,
+   "cusip": "80386Y101",
+   "depositary": "JPM, CITI",
+   "program": "LEVEL I",
+   "underlying": "DIM",
+   "checked": "2026-12-07"
+  },
+  "SSAAY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "78467D103",
+   "depositary": "BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "SSABA",
+   "checked": "2026-12-07"
+  },
+  "SSDOY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "824841407",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "4911",
+   "checked": "2026-12-07"
+  },
+  "SSEZY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "78467K107",
+   "depositary": "DB",
+   "program": "LEVEL I",
+   "underlying": "SSE",
+   "checked": "2026-12-07"
+  },
+  "SSMXY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "87184P109",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "6869",
+   "checked": "2026-12-07"
+  },
+  "SSREY": {
+   "ratio": "4:1",
+   "k": 4.0,
+   "cusip": "870886108",
+   "depositary": "DB",
+   "program": "LEVEL I",
+   "underlying": "SREN",
+   "checked": "2026-12-07"
+  },
+  "SSUMY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "865613103",
+   "depositary": "CITI",
+   "program": "LEVEL I",
+   "underlying": "8053",
+   "checked": "2026-12-07"
+  },
+  "STBFY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "86803T104",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "2587",
+   "checked": "2026-12-07"
+  },
+  "STM": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "861012102",
+   "depositary": "JPM",
+   "program": "LEVEL III",
+   "underlying": "STM",
+   "checked": "2026-12-07"
+  },
+  "STRNY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "81814P209",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "SVT",
+   "checked": "2026-12-07"
+  },
+  "SUBCY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "864323100",
+   "depositary": "DB",
+   "program": "LEVEL I",
+   "underlying": "SUBC",
+   "checked": "2026-12-07"
+  },
+  "SUHJY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "86676H302",
+   "depositary": "CITI",
+   "program": "LEVEL I",
+   "underlying": "16",
+   "checked": "2026-12-07"
+  },
+  "SUOPY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "86558P109",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "3436",
+   "checked": "2026-12-07"
+  },
+  "SUTNY": {
+   "ratio": "2 : 1",
+   "k": 2.0,
+   "cusip": "86562X106",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "8309",
+   "checked": "2026-12-07"
+  },
+  "SVNBY": {
+   "ratio": "1 : 10",
+   "k": 0.1,
+   "cusip": "81782G108",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "8410",
+   "checked": "2026-12-07"
+  },
+  "SVNDY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "81783H105",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "3382",
+   "checked": "2026-12-07"
+  },
+  "SVNLY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "86959C103",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "SHBA",
+   "checked": "2026-12-07"
+  },
+  "SWDBY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "870195104",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "SWEDA",
+   "checked": "2026-12-07"
+  },
+  "SWDHY": {
+   "ratio": "1 : 30",
+   "k": 0.03333333333333333,
+   "cusip": "83088L104",
+   "depositary": "BNY, DB",
+   "program": "LEVEL I",
+   "underlying": "751",
+   "checked": "2026-12-07"
+  },
+  "SWGAY": {
+   "ratio": "20:1",
+   "k": 20.0,
+   "cusip": "870123106",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "UHR",
+   "checked": "2026-12-07"
+  },
+  "SWRAY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "870794302",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "19",
+   "checked": "2026-12-07"
+  },
+  "SWRBY": {
+   "ratio": "1 : 5",
+   "k": 0.2,
+   "cusip": "870794401",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "87",
+   "checked": "2026-12-07"
+  },
+  "SXYAY": {
+   "ratio": "10:1",
+   "k": 10.0,
+   "cusip": "82674R103",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "SIK",
+   "checked": "2026-12-07"
+  },
+  "SYIEY": {
+   "ratio": "4:1",
+   "k": 4.0,
+   "cusip": "87155N109",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "SY1",
+   "checked": "2026-12-07"
+  },
+  "SYNSY": {
+   "ratio": "10 : 1",
+   "k": 10.0,
+   "cusip": "87124M109",
+   "depositary": "JPM, DB",
+   "program": "LEVEL I",
+   "underlying": "SYENS BB",
+   "checked": "2026-12-07"
+  },
+  "SZKMY": {
+   "ratio": "1 : 4",
+   "k": 0.25,
+   "cusip": "86959X107",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "7269",
+   "checked": "2026-12-07"
+  },
+  "SZLMY": {
+   "ratio": "20:1",
+   "k": 20.0,
+   "cusip": "87089E100",
+   "depositary": "JPM, BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "SLHN",
+   "checked": "2026-12-07"
+  },
+  "TAK": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "874060205",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "4502",
+   "checked": "2026-12-07"
+  },
+  "TATYY": {
+   "ratio": "1 : 4",
+   "k": 0.25,
+   "cusip": "876570706",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "TATE",
+   "checked": "2026-12-07"
+  },
+  "TDHOY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "872120100",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "8795",
+   "checked": "2026-12-07"
+  },
+  "TELNY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "87944W105",
+   "depositary": "JPM",
+   "program": "LEVEL I",
+   "underlying": "TEL",
+   "checked": "2026-12-07"
+  },
+  "TEPCY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "88907E108",
+   "depositary": "BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "9506",
+   "checked": "2026-12-07"
+  },
+  "TEZNY": {
+   "ratio": "1 : 3",
+   "k": 0.3333333333333333,
+   "cusip": "88088L103",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "TRN",
+   "checked": "2026-12-07"
+  },
+  "TGOPY": {
+   "ratio": "4 : 1",
+   "k": 4.0,
+   "cusip": "88579N105",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "III",
+   "checked": "2026-12-07"
+  },
+  "TGOSY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "892316100",
+   "depositary": "BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "7282",
+   "checked": "2026-12-07"
+  },
+  "THLLY": {
+   "ratio": "5:1",
+   "k": 5.0,
+   "cusip": "883219206",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "HO FP",
+   "checked": "2026-12-07"
+  },
+  "THYCY": {
+   "ratio": "4 : 1",
+   "k": 4.0,
+   "cusip": "87401G106",
+   "depositary": "BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "5233",
+   "checked": "2026-12-07"
+  },
+  "TIIAY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "87927Y102",
+   "depositary": "JPM",
+   "program": "LEVEL III",
+   "underlying": "TIT",
+   "checked": "2026-12-07"
+  },
+  "TINLY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "879063204",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "3401",
+   "checked": "2026-12-07"
+  },
+  "TKAMY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "88629Q207",
+   "depositary": "DB",
+   "program": "LEVEL I",
+   "underlying": "TKA",
+   "checked": "2026-12-07"
+  },
+  "TKGSY": {
+   "ratio": "2 : 1",
+   "k": 2.0,
+   "cusip": "889115101",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "9531",
+   "checked": "2026-12-07"
+  },
+  "TKOMY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "889094108",
+   "depositary": "JPM",
+   "program": "LEVEL I",
+   "underlying": "8766",
+   "checked": "2026-12-07"
+  },
+  "TKYMY": {
+   "ratio": "1 : 8",
+   "k": 0.125,
+   "cusip": "889102109",
+   "depositary": "BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "4043",
+   "checked": "2026-12-07"
+  },
+  "TLLXY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "874089105",
+   "depositary": "CITI",
+   "program": "LEVEL I",
+   "underlying": "TLX",
+   "checked": "2026-12-07"
+  },
+  "TLPFY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "87946F100",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "RCF",
+   "checked": "2026-12-07"
+  },
+  "TLSNY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "87960M205",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "TELIA",
+   "checked": "2026-12-07"
+  },
+  "TLTZY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "87952P307",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "TEL2B",
+   "checked": "2026-12-07"
+  },
+  "TM": {
+   "ratio": "1 : 10",
+   "k": 0.1,
+   "cusip": "892331307",
+   "depositary": "BNY",
+   "program": "LEVEL III",
+   "underlying": "7203",
+   "checked": "2026-12-07"
+  },
+  "TMICY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "89486M206",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "4704",
+   "checked": "2026-12-07"
+  },
+  "TMSNY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "87974R208",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "TEMN",
+   "checked": "2026-12-07"
+  },
+  "TOPPY": {
+   "ratio": "2 : 1",
+   "k": 2.0,
+   "cusip": "890747306",
+   "depositary": "JPM",
+   "program": "LEVEL I",
+   "underlying": "7911",
+   "checked": "2026-12-07"
+  },
+  "TRIB": {
+   "ratio": "1 : 600",
+   "k": 0.0016666666666666668,
+   "cusip": "896438603",
+   "depositary": "BNY",
+   "program": "LEVEL II",
+   "underlying": "TRIB",
+   "checked": "2026-12-07"
+  },
+  "TRUMY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "88156J105",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "4543",
+   "checked": "2026-12-07"
+  },
+  "TRVG": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "89686D105",
+   "depositary": "DB",
+   "program": "LEVEL I",
+   "underlying": "1471393D",
+   "checked": "2026-12-07"
+  },
+  "TRYIY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "890880206",
+   "depositary": "BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "3402",
+   "checked": "2026-12-07"
+  },
+  "TS": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "88031M109",
+   "depositary": "DB",
+   "program": "LEVEL II",
+   "underlying": "TEN",
+   "checked": "2026-12-07"
+  },
+  "TSCDY": {
+   "ratio": "1 : 3",
+   "k": 0.3333333333333333,
+   "cusip": "881575401",
+   "depositary": "JPM",
+   "program": "LEVEL I",
+   "underlying": "TSCO",
+   "checked": "2026-12-07"
+  },
+  "TSHTY": {
+   "ratio": "1 : 4",
+   "k": 0.25,
+   "cusip": "89153W107",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "6588",
+   "checked": "2026-12-07"
+  },
+  "TSM": {
+   "ratio": "1 : 5",
+   "k": 0.2,
+   "cusip": "874039100",
+   "depositary": "CITI",
+   "program": "LEVEL III",
+   "underlying": "2330",
+   "checked": "2026-12-07"
+  },
+  "TSUKY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "892306200",
+   "depositary": "JPM, BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "2875",
+   "checked": "2026-12-07"
+  },
+  "TTDKY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "872351408",
+   "depositary": "CITI",
+   "program": "LEVEL I",
+   "underlying": "6762",
+   "checked": "2026-12-07"
+  },
+  "TTNDY": {
+   "ratio": "1 : 5",
+   "k": 0.2,
+   "cusip": "87873R101",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "669",
+   "checked": "2026-12-07"
+  },
+  "TX": {
+   "ratio": "1 : 10",
+   "k": 0.1,
+   "cusip": "880890108",
+   "depositary": "BNY",
+   "program": "LEVEL III",
+   "underlying": "677120Z",
+   "checked": "2026-12-07"
+  },
+  "TYOYY": {
+   "ratio": "4 : 1",
+   "k": 4.0,
+   "cusip": "874047202",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "6976",
+   "checked": "2026-12-07"
+  },
+  "UBSFY": {
+   "ratio": "5:1",
+   "k": 5.0,
+   "cusip": "90348R102",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "UBI",
+   "checked": "2026-12-07"
+  },
+  "UCBJY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "903480101",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "UCB",
+   "checked": "2026-12-07"
+  },
+  "UFGSY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "90914M305",
+   "depositary": "BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "UNI",
+   "checked": "2026-12-07"
+  },
+  "UL": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "904767803",
+   "depositary": "DB",
+   "program": "LEVEL II",
+   "underlying": "ULVR",
+   "checked": "2026-12-07"
+  },
+  "UMC": {
+   "ratio": "1 : 5",
+   "k": 0.2,
+   "cusip": "910873405",
+   "depositary": "JPM",
+   "program": "LEVEL III",
+   "underlying": "2303",
+   "checked": "2026-12-07"
+  },
+  "UNCRY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "904678406",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "UCG IM",
+   "checked": "2026-12-07"
+  },
+  "UNICY": {
+   "ratio": "5:1",
+   "k": 5.0,
+   "cusip": "90460M204",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "8113",
+   "checked": "2026-12-07"
+  },
+  "UNVGY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "91377B109",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "UMG",
+   "checked": "2026-12-07"
+  },
+  "UOLGY": {
+   "ratio": "1 : 4",
+   "k": 0.25,
+   "cusip": "91529G105",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "UOL",
+   "checked": "2026-12-07"
+  },
+  "UOVEY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "911271302",
+   "depositary": "JPM",
+   "program": "LEVEL I",
+   "underlying": "UOB",
+   "checked": "2026-12-07"
+  },
+  "UPMMY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "915436208",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "UPM FH",
+   "checked": "2026-12-07"
+  },
+  "URMCY": {
+   "ratio": "10 : 1",
+   "k": 10.0,
+   "cusip": "90459E106",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "URW",
+   "checked": "2026-12-07"
+  },
+  "USSJY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "90344T102",
+   "depositary": "BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "4732",
+   "checked": "2026-12-07"
+  },
+  "UUGRY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "91311E102",
+   "depositary": "DB",
+   "program": "LEVEL I",
+   "underlying": "UU/",
+   "checked": "2026-12-07"
+  },
+  "VALE": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "91912E105",
+   "depositary": "JPM",
+   "program": "LEVEL III",
+   "underlying": "VALE3",
+   "checked": "2026-12-07"
+  },
+  "VCISY": {
+   "ratio": "4:1",
+   "k": 4.0,
+   "cusip": "927320101",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "DG",
+   "checked": "2026-12-07"
+  },
+  "VEMLY": {
+   "ratio": "1 : 5",
+   "k": 0.2,
+   "cusip": "92326A101",
+   "depositary": "BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "VMS",
+   "checked": "2026-12-07"
+  },
+  "VEOEY": {
+   "ratio": "2 : 1",
+   "k": 2.0,
+   "cusip": "92334N103",
+   "depositary": "BNY",
+   "program": "LEVEL II",
+   "underlying": "VIE",
+   "checked": "2026-12-07"
+  },
+  "VIAAY": {
+   "ratio": "4:1",
+   "k": 4.0,
+   "cusip": "926628108",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "FLU",
+   "checked": "2026-12-07"
+  },
+  "VIVHY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "92852T201",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "VIV",
+   "checked": "2026-12-07"
+  },
+  "VLEEY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "919134304",
+   "depositary": "JPM",
+   "program": "LEVEL I",
+   "underlying": "FR",
+   "checked": "2026-12-07"
+  },
+  "VLPNY": {
+   "ratio": "5:1",
+   "k": 5.0,
+   "cusip": "928578103",
+   "depositary": "JPM, BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "VOE",
+   "checked": "2026-12-07"
+  },
+  "VLVLY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "928854108",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "VOLVB SS",
+   "checked": "2026-12-07"
+  },
+  "VNRFY": {
+   "ratio": "5:1",
+   "k": 5.0,
+   "cusip": "926627100",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "VIG",
+   "checked": "2026-12-07"
+  },
+  "VOD": {
+   "ratio": "1 : 10",
+   "k": 0.1,
+   "cusip": "92857W308",
+   "depositary": "JPM",
+   "program": "LEVEL II",
+   "underlying": "VOD",
+   "checked": "2026-12-07"
+  },
+  "VONOY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "92887H107",
+   "depositary": "JPM, BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "VNA",
+   "checked": "2026-12-07"
+  },
+  "VOPKY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "50048T105",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "VPK",
+   "checked": "2026-12-07"
+  },
+  "VWAGY": {
+   "ratio": "10 : 1",
+   "k": 10.0,
+   "cusip": "928662600",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "VOW",
+   "checked": "2026-12-07"
+  },
+  "VWDRY": {
+   "ratio": "3:1",
+   "k": 3.0,
+   "cusip": "925458101",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "VWS",
+   "checked": "2026-12-07"
+  },
+  "WACLY": {
+   "ratio": "1 : 5",
+   "k": 0.2,
+   "cusip": "930004304",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "3591",
+   "checked": "2026-12-07"
+  },
+  "WEGRY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "94876Q205",
+   "depositary": "CITI",
+   "program": "LEVEL I",
+   "underlying": "WEIR",
+   "checked": "2026-12-07"
+  },
+  "WF": {
+   "ratio": "1 : 3",
+   "k": 0.3333333333333333,
+   "cusip": "98105T104",
+   "depositary": "CITI",
+   "program": null,
+   "underlying": "000030",
+   "checked": "2026-12-07"
+  },
+  "WLMIY": {
+   "ratio": "1 : 10",
+   "k": 0.1,
+   "cusip": "971433107",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "WIL SP",
+   "checked": "2026-12-07"
+  },
+  "WMMVY": {
+   "ratio": "1 : 10",
+   "k": 0.1,
+   "cusip": "93114W107",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "WALMEX*",
+   "checked": "2026-12-07"
+  },
+  "WPP": {
+   "ratio": "1 : 5",
+   "k": 0.2,
+   "cusip": "92937A102",
+   "depositary": "CITI",
+   "program": "LEVEL II",
+   "underlying": "WPP",
+   "checked": "2026-12-07"
+  },
+  "WTBDY": {
+   "ratio": "4 : 1",
+   "k": 4.0,
+   "cusip": "96342K100",
+   "depositary": "JPM",
+   "program": "LEVEL I",
+   "underlying": "WTB",
+   "checked": "2026-12-07"
+  },
+  "WTKWY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "977874205",
+   "depositary": "DB",
+   "program": "LEVEL I",
+   "underlying": "WKL",
+   "checked": "2026-12-07"
+  },
+  "YAMCY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "984627109",
+   "depositary": "DB",
+   "program": "LEVEL I",
+   "underlying": "7951",
+   "checked": "2026-12-07"
+  },
+  "YARIY": {
+   "ratio": "2 : 1",
+   "k": 2.0,
+   "cusip": "984851204",
+   "depositary": "JPM",
+   "program": "LEVEL I",
+   "underlying": "YAR",
+   "checked": "2026-12-07"
+  },
+  "YASKY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "985087105",
+   "depositary": "JPM, BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "6506",
+   "checked": "2026-12-07"
+  },
+  "YKLTY": {
+   "ratio": "2 : 1",
+   "k": 2.0,
+   "cusip": "984541102",
+   "depositary": "JPM, BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "2267",
+   "checked": "2026-12-07"
+  },
+  "YLDGY": {
+   "ratio": "1 : 20",
+   "k": 0.05,
+   "cusip": "98482L104",
+   "depositary": "BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "YLLG",
+   "checked": "2026-12-07"
   }
  }
 }

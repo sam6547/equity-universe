@@ -5239,6 +5239,69 @@
    "program": "LEVEL I",
    "underlying": "YLLG",
    "checked": "2026-12-07"
+  },
+  "YMZBY": {
+   "ratio": "1 : 10",
+   "k": 0.1,
+   "cusip": "984632208",
+   "depositary": "BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "2212",
+   "checked": "2026-12-08"
+  },
+  "YOKEY": {
+   "ratio": "1 : 2",
+   "k": 0.5,
+   "cusip": "986008100",
+   "depositary": "BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "6841",
+   "checked": "2026-12-08"
+  },
+  "YORUY": {
+   "ratio": "1 : 1",
+   "k": 1.0,
+   "cusip": "98600R108",
+   "depositary": "BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "5101",
+   "checked": "2026-12-08"
+  },
+  "YUEIY": {
+   "ratio": "1 : 5",
+   "k": 0.2,
+   "cusip": "988415105",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "551",
+   "checked": "2026-12-08"
+  },
+  "ZLNDY": {
+   "ratio": "2:1",
+   "k": 2.0,
+   "cusip": "98887L105",
+   "depositary": "JPM, BNY, CITI, DB",
+   "program": "LEVEL I",
+   "underlying": "ZAL",
+   "checked": "2026-12-08"
+  },
+  "ZNKKY": {
+   "ratio": "3:1",
+   "k": 3.0,
+   "cusip": "989415104",
+   "depositary": "BNY, CITI",
+   "program": "LEVEL I",
+   "underlying": "7164",
+   "checked": "2026-12-08"
+  },
+  "ZURVY": {
+   "ratio": "10:1",
+   "k": 10.0,
+   "cusip": "989825104",
+   "depositary": "BNY",
+   "program": "LEVEL I",
+   "underlying": "ZURN",
+   "checked": "2026-12-08"
   }
  }
 }

@@ -30,6 +30,7 @@ SOURCES = (
      "fields": "Country where the workbook has none; which tickers are exchange-listed",
      "fix": "Check api.nasdaq.com is up; see pipeline/sources/nasdaq.py (parse_screener)."},
     {"id": "g", "label": "Reported EPS (SEC filings)", "source": "SEC EDGAR (XBRL company facts)", "critical": False,
+     "needs": "SEC_CONTACT",
      "fields": "Diluted EPS as filed in annual reports, for companies that file with the SEC "
                "(each ticker is re-checked every %d weeks)" % config.SEC_REFRESH_WEEKS,
      "fix": "Check the SEC_CONTACT secret is set (the SEC refuses requests without a contact email) and that "
@@ -159,6 +160,11 @@ def source_reports(rows, errors):
             "counts": counts,
             "attempted": errors.attempted.get(spec["id"], 0),
         }
+        if spec.get("needs") and not getattr(config, spec["needs"]):
+            report["status"] = "off"           # switched off: not a failure, but say how to switch it on
+            report["fix"] = spec["fix"]
+            out.append(report)
+            continue
         found = errors.summary(spec["id"])
         if found:
             report["errors"] = found
@@ -199,7 +205,7 @@ def overall(sources, macro_status, fx_failed, alerts, crashed=False):
     critical = [spec["id"] for spec in SOURCES if spec["critical"]]
     if any(by_id[i]["status"] == "down" for i in critical) or macro_status == "down":
         return "failed"
-    if any(s["status"] != "ok" for s in sources) or macro_status != "ok" or fx_failed or alerts:
+    if any(s["status"] not in ("ok", "off") for s in sources) or macro_status != "ok" or fx_failed or alerts:
         return "degraded"
     return "ok"
 
@@ -209,7 +215,7 @@ def headline(status, sources, macro_report, fx_failed, alerts, error=None):
         return "The refresh job crashed: %s" % error
     problems = []
     for s in sources:
-        if s["status"] == "ok":
+        if s["status"] in ("ok", "off"):
             continue
         c = s["counts"]
         bad = c["stale"] + c["missing"]

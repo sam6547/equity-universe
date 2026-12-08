@@ -21,7 +21,7 @@ from .. import compute, config, dates, net
 
 BASE = "https://adr.api.wsod.com/jpmadr-public/v1/"
 RECHECK_DAYS = 30
-MAX_LOOKUPS_PER_RUN = 200      # 2 requests each; the rest are picked up by the next runs
+MAX_LOOKUPS_PER_RUN = 400      # 2 requests each (about 7 minutes); the rest are picked up by the next runs
 
 _RATIO = re.compile(r"^\s*([0-9]+(?:\.[0-9]+)?)\s*:\s*([0-9]+(?:\.[0-9]+)?)\s*$")
 

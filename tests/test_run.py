@@ -545,6 +545,19 @@ class HealthRulesTest(unittest.TestCase):
         self.assertIn("Enterprise value", alerts[0])
         self.assertEqual(health.coverage_alerts({"price": 0.99}, None), [])
 
+    def test_sec_source_without_contact_is_switched_off_not_failing(self):
+        from pipeline import config, health
+        saved = config.SEC_CONTACT
+        config.SEC_CONTACT = ""
+        try:
+            reports = health.source_reports([{"s": "A", "st": {}}], health.ErrorLog())
+        finally:
+            config.SEC_CONTACT = saved
+        g = [r for r in reports if r["id"] == "g"][0]
+        self.assertEqual(g["status"], "off")
+        self.assertIn("SEC_CONTACT", g["fix"])
+        self.assertEqual(health.overall(reports, "ok", set(), []), "ok")
+
     def test_sec_filings_fetched_when_never_tried(self):
         base = {"s": "X", "st": {}, "ysector": "Tech"}             # snapshot from before the SEC source existed
         self.assertTrue(snapshot.profile_due("X", WEEK2, base, WEEK1.isoformat(), "g"))

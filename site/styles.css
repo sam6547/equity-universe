@@ -105,6 +105,7 @@ input[type="search"] { width: 230px; }
 }
 .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; display: inline-block; background: var(--muted); }
 .s-ok .dot, .dot.s-ok { background: var(--good); }
+.s-off .dot, .dot.s-off { background: var(--muted, #999); }
 .s-degraded .dot, .dot.s-degraded, .s-stale .dot { background: var(--warning); }
 .s-down .dot, .s-failed .dot, .dot.s-failed, .dot.s-down, .s-missing .dot { background: var(--critical); }
 .s-blocked .dot { background: var(--muted); }

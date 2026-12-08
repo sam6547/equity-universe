@@ -72,7 +72,7 @@
   function oldGrowthNote(row) {
     return 'Measured up to the last dividend on record (' + (row.div_last ? fmtDay(row.div_last) : 'over a year ago') + '). Yahoo has nothing more recent for this ticker.';
   }
-  var STATUS_WORDS = { ok: 'Healthy', degraded: 'Needs a look', failed: 'Failing', down: 'Down', stale: 'Out of date', missing: 'Missing' };
+  var STATUS_WORDS = { ok: 'Healthy', degraded: 'Needs a look', failed: 'Failing', down: 'Down', stale: 'Out of date', missing: 'Missing', off: 'Switched off' };
   var F_TESTS = ['Positive net income', 'Positive operating cash flow', 'Return on assets improved', 'Cash flow exceeds net income',
     'Long-term debt ratio fell', 'Current ratio improved', 'No new shares issued', 'Gross margin improved', 'Asset turnover improved'];
   var Z_PARTS = ['Working capital / total assets', 'Retained earnings / total assets', 'EBIT / total assets',
@@ -1066,7 +1066,7 @@
           ul.appendChild(h('li', { text: e.count + ' × ' + e.message + (e.examples && e.examples.length ? '  (e.g. ' + e.examples.slice(0, 5).join(', ') + ')' : '') }));
         });
         problems.appendChild(ul);
-      } else problems.appendChild(h('span', { class: 'what', text: s.status === 'ok' ? 'Nothing' : 'No detail recorded' }));
+      } else problems.appendChild(h('span', { class: 'what', text: s.status === 'ok' ? 'Nothing' : s.status === 'off' ? 'Not switched on yet' : 'No detail recorded' }));
       if (s.fix) problems.appendChild(h('div', { class: 'fix' }, h('b', { text: 'How to fix: ' }), s.fix));
       tb.appendChild(h('tr', null,
         h('td', null, h('div', null, h('b', { text: s.label })), h('div', { class: 'what', text: s.source }), h('div', { class: 'what', text: s.fields })),

@@ -47,7 +47,7 @@
   function mcapNote(row) {
     var how = { hist: 'the ADR ratio is taken from Yahoo\u2019s last market cap', nq: 'checked against Nasdaq\u2019s market cap',
       ps: 'the ADR ratio is read from Yahoo\u2019s price/sales ratio', pe: 'the ADR ratio is read from Yahoo\u2019s P/E',
-      carried: 'the ratio is the one worked out on an earlier day', shares: 'assumes one share per traded unit' }[row.mcap_how] || '';
+      shares: 'assumes one share per traded unit' }[row.mcap_how] || '';
     return 'Worked out: today\u2019s price \u00d7 shares outstanding' + adrWords(row.adr_k) + (how ? ' (' + how + ')' : '') +
       '. Yahoo stopped sending market caps on 7 Dec 2026.';
   }

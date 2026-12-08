@@ -336,7 +336,7 @@ def reporting_currency(series):
 
 EV_CASH = "CashCashEquivalentsAndShortTermInvestments"
 # How a market cap was worked out when Yahoo sent none (see market_units).
-CAP_METHODS = ("ps", "pe", "carried", "nq", "hist", "shares")
+CAP_METHODS = ("hist", "nq", "ps", "pe", "shares")
 
 
 def _sum_quarters(points, end):
@@ -496,15 +496,17 @@ def fundamentals_fields(series, as_of, price=None, trade_currency="USD", fx=None
             shares = Point(fy[-1], value, None) if value else None
         share_count = shares.value if shares is not None and shares.value > 0 else None
         found, loose = None, None
+        # Only the best hint is used (they come best first): a less trusted one that happens to give a
+        # clean ratio must not override it.
         for units, day, how in cap_hints or ():
             if not units or units <= 0:
                 continue
             k = units_per_share(units, share_count)
             if k:
                 found = (share_count * k, shares.date, how, k)
-                break
-            if loose is None:
+            else:
                 loose = (units, day, how, None)   # reliable, but no clean ratio (e.g. several share classes)
+            break
         if found is None and loose is None and share_count:
             rough = market_units(series, closes, fx, trade_currency, price_scale)
             k = units_per_share(rough[0], share_count, tolerance=0.2) if rough else None

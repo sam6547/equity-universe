@@ -356,17 +356,21 @@ def is_adr_symbol(symbol):
     return len(symbol) == 5 and symbol.endswith("Y")
 
 
+# How much a market-value-per-unit source is trusted (lower is better). Yahoo's own past market cap
+# beats Nasdaq's (whose share counts are sometimes out of date), which beats a ratio-based estimate.
+_HINT_RANK = {"hist": 0, "nq": 1, "ps": 2, "pe": 2, "shares": 3}
+
+
 def cap_hints(row, base, history_units, closes=None):
-    """Fallbacks for a ticker's market value per unit of price, best first: (units, date, method)."""
+    """Fallbacks for a ticker's market value per unit of price, best first: (units, date, method).
+
+    A unit count worked out on an earlier day keeps the method it came from, so a ratio first
+    taken from Yahoo's own market cap is still preferred weeks later, when that figure has aged
+    out of the snapshots read here.
+    """
     _cur, scale = yahoo.split_currency(row.get("cur") or "USD")
     price = row.get("price")
-    hints, weak = [], []
-    for source in (row, base):          # what this snapshot or the previous one worked out
-        if source and source.get("mu") and source.get("mcap_how"):
-            entry = (source["mu"], source.get("mu_d"), "carried")
-            (hints if source["mcap_how"] in ("ps", "pe", "hist", "carried") else weak).append(entry)
-    if row.get("nmcap") and compute.is_num(price) and price > 0:
-        hints.append((row["nmcap"] / (price * scale), None, "nq"))
+    hints = []
     found = history_units.get(row["s"])
     if found:
         mcap, day, then_price, snap_day = found
@@ -374,7 +378,13 @@ def cap_hints(row, base, history_units, closes=None):
         unit_price = close[1] if close else then_price
         if unit_price:
             hints.append((mcap / (unit_price * scale), day, "hist"))
-    return hints + weak
+    for source in (row, base):          # what this snapshot or the previous one worked out
+        if source and source.get("mu") and source.get("mcap_how") in _HINT_RANK:
+            hints.append((source["mu"], source.get("mu_d"), source["mcap_how"]))
+    if row.get("nmcap") and compute.is_num(price) and price > 0:
+        hints.append((row["nmcap"] / (price * scale), None, "nq"))
+    hints.sort(key=lambda h: _HINT_RANK[h[2]])     # stable: fresh history before carried, same rank
+    return hints
 
 
 def build_fundamentals(series, as_of, row, books, fx_failed, closes=None, hints=()):

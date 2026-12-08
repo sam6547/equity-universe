@@ -446,3 +446,24 @@ class ForwardEpsFallbackTest(unittest.TestCase):
         self.assertEqual(outcome.data["feps"], 6.0)
         self.assertEqual(outcome.data["feps_src"], "nq")
         self.assertEqual(outcome.data["fpe"], 20.0)
+
+
+class CapHintOrderTest(unittest.TestCase):
+    def test_yahoo_history_beats_nasdaq_and_survives_as_carried(self):
+        class History(object):
+            def get(self, symbol):
+                return (2500.0, "2026-11-02", 100.0, "2026-11-06")      # Yahoo's own: 25 units at 100
+        row = {"s": "T", "price": 100.0, "cur": "USD", "nmcap": 5000.0}  # Nasdaq says twice that
+        hints = run.cap_hints(row, None, History())
+        self.assertEqual([h[2] for h in hints], ["hist", "nq"])
+        out = yahoo.fundamentals_fields(RestrictedFeedTest().series(), AS_OF, price=100.0, cap_hints=hints)
+        self.assertEqual(out["mcap"], 2500)
+        self.assertEqual(out["mcap_how"], "hist")
+        later = run.cap_hints({"s": "T", "price": 100.0, "cur": "USD", "nmcap": 5000.0}, out, type(
+            "Empty", (), {"get": lambda self, s: None})())
+        self.assertEqual(later[0][2], "hist")                       # the ratio's origin is remembered
+
+    def test_best_hint_without_clean_ratio_is_kept_exactly(self):
+        hints = [(34.0, "2026-11-02", "hist"), (25.0, None, "nq")]
+        out = yahoo.fundamentals_fields(RestrictedFeedTest().series(), AS_OF, price=10.0, cap_hints=hints)
+        self.assertEqual(out["mcap"], 340)                          # not Nasdaq's clean-looking 250

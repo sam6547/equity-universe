@@ -27,6 +27,10 @@ SCHEMA_VERSION = 1
 # If a source refuses this client, the refusal is reported on the dashboard
 # instead of being worked around.
 USER_AGENT = os.environ.get("DASHBOARD_USER_AGENT", "equity-universe-dashboard/1.0")
+# The SEC asks automated clients for a contact email in the User-Agent. It comes from the
+# SEC_CONTACT secret (never stored in the repo) and is sent to sec.gov only. Unset: SEC data is skipped.
+SEC_CONTACT = os.environ.get("SEC_CONTACT", "").strip()
+SEC_REFRESH_WEEKS = 2       # reported EPS changes once a year; each ticker is re-checked every 2 weeks
 
 HTTP_TIMEOUT = 25           # seconds per request
 WORKERS = 6                 # symbols processed concurrently (per-host pacing still applies)
@@ -36,6 +40,8 @@ TIME_BUDGET_S = int(os.environ.get("DASHBOARD_TIME_BUDGET_S", 150 * 60))  # stop
 HOST_INTERVALS = {
     "yahoo": 0.40,
     "nasdaq": 0.50,
+    "jpm-adr": 0.50,
+    "sec": 0.25,               # SEC asks for at most 10 requests a second
     "DEFAULT": 0.50,
 }
 # Hostname -> pacing bucket (query1/query2 share one budget).
@@ -43,6 +49,9 @@ HOST_BUCKETS = {
     "query1.finance.yahoo.com": "yahoo",
     "query2.finance.yahoo.com": "yahoo",
     "api.nasdaq.com": "nasdaq",
+    "adr.api.wsod.com": "jpm-adr",
+    "www.sec.gov": "sec",
+    "data.sec.gov": "sec",
 }
 
 # A "blocked" answer (HTTP 429/403/401) pauses the whole host, doubling each time.

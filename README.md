@@ -19,11 +19,11 @@ universe.csv ──▶ pipeline/ (Python, standard library only) ──▶ site/
 | Symbol, Company name, Price, Exchange | Yahoo Finance chart data (Friday's close for the week) |
 | Sector, Industry | Yahoo Finance search; the workbook's own label if Yahoo has none |
 | Country | The workbook's label; Nasdaq's listing where the workbook is blank |
-| 2023 – 2025 EPS (reported) | Yahoo Finance income statements - GAAP diluted EPS. Since 7 Dec 2026 Yahoo no longer sends EPS, so it is worked out as net income ÷ year-end shares (per ADR for ADRs) and shown with a dotted underline |
+| 2023 – 2025 EPS (reported) | Yahoo Finance income statements - GAAP diluted EPS. Since 7 Dec 2026 Yahoo no longer sends EPS: for companies that file with the SEC (US companies and foreign filers such as Toyota, SAP, Novo Nordisk) it is the diluted EPS **as filed with the SEC** (SEC EDGAR); for the rest it is worked out as net income ÷ year-end shares and shown with a dotted underline. Per ADR for ADRs |
 | 2026 – 2030 EPS (estimates) | Nasdaq analyst forecasts - consensus for the next 3-4 fiscal years, **exchange-listed stocks only** |
 | "Last FY adj." EPS | The latest reported year on the analysts' adjusted basis (worked out from Nasdaq's forecast growth figures) - the like-for-like starting point for the estimates. Exchange-listed stocks only |
 | "Next FY" EPS | Until 7 Dec 2026 Yahoo's next-year consensus (price ÷ forward P/E), which covered OTC tickers too. Yahoo no longer sends it: now Nasdaq's consensus, exchange-listed stocks only |
-| Market cap, Enterprise value | Until 7 Dec 2026 Yahoo's valuation measures. Now worked out (dotted underline): market cap = price × shares outstanding × the ADR ratio (read from Yahoo's last market cap, Nasdaq's, or Yahoo's price/sales ratio); EV = market cap + debt + minority interests + preferred − cash. Checked against Yahoo's last figures: usually within 1–2% |
+| Market cap, Enterprise value | Until 7 Dec 2026 Yahoo's valuation measures. Now worked out (dotted underline): market cap = price × shares outstanding × the ADR ratio (read from Yahoo's last market cap, Nasdaq's, the depositary banks' published ratio via J.P. Morgan's DR directory, or Yahoo's price/sales ratio); EV = market cap + debt + minority interests + preferred − cash. Checked against Yahoo's last figures: usually within 1–2% |
 | EBITDA, Free cash flow | Yahoo Finance statements, trailing twelve months |
 | Dividend yield, 5-year dividend growth | Calculated from Yahoo's dividend history. Where that history has holes (many Japanese ADRs), yield comes from the cash-flow statement instead: dividends paid ÷ market value |
 | Altman Z, Piotroski F | **Calculated here** from Yahoo's statements (formulas in `pipeline/compute.py`). Where a company reports no separate retained-earnings line, Z uses total reserves. Revenue is operating revenue since Yahoo stopped sending total revenue |
@@ -52,13 +52,17 @@ What that costs, column by column (the dashboard's *Data health* tab carries the
 |---|---|---|
 | GuruFocus "EPS without NRI", past years | GAAP diluted EPS per year, plus the latest year on the analysts' adjusted basis (listed stocks) | GAAP includes one-off items; no adjusted figure for OTC tickers or for older years |
 | EPS estimates to 2030, every ticker | Nasdaq consensus, 3-4 years, listed stocks | No estimates at all for OTC ADRs (about 45% of the list) since Yahoo stopped sending forward P/E on 7 Dec 2026; fifth year usually blank |
-| Yahoo's reported EPS, market cap, EV, P/E (withheld since 7 Dec 2026) | Worked out from the balance sheet, net income, share counts and price (see above) | EPS uses year-end rather than average shares, so it can be a few percent off; newly added ADRs with no ADR ratio to go on have no market cap |
+| Yahoo's reported EPS, market cap, EV, P/E (withheld since 7 Dec 2026) | EPS as filed with the SEC where the company files there; otherwise worked out from the balance sheet, net income, share counts and price (see above) | Worked-out EPS uses year-end rather than average shares, so it can be a few percent off; ADRs in no depositary directory and with no earlier market cap have none |
 | GuruFocus Z-Score / F-Score | Calculated from statements | Small differences; Z blank for banks and insurers; F blank where a test cannot be calculated |
 | Yahoo levered free cash flow, Yahoo EBITDA | Free cash flow (operating cash flow − capex), EBITDA excluding unusual items | Same filings, different definitions: a few percent apart |
 | Country from Yahoo's profile | Workbook label, else Nasdaq's listing record | Only as good as those two |
 | Full dividend history | Cash-flow-statement yield where the history has holes | 5-year growth is out of date or blank for those tickers |
 
 **Legitimate ways to close the gaps**
+
+* **GuruFocus Data API free tier**: 100 requests a month for any registered user. Too few
+  for the whole list (one pass is about 1,200 requests), but enough to keep EPS without NRI,
+  Z and F for about 100 focus names refreshed monthly.
 
 * **GuruFocus Data API** (paid, official). One request per ticker returns EPS without NRI,
   Altman Z and Piotroski F. GuruFocus members get a monthly allowance (2,000 requests on
@@ -208,6 +212,7 @@ python3 -m tests.ui_fixture                     # builds build/ui-fixture: what 
 | "Coverage fell from X% to Y%" | A source is answering with empty data | Same as above - open one of its URLs and compare with the parser. |
 | "has not checked in for N days" | The schedule is paused (GitHub pauses schedules in inactive repositories) or Actions is disabled | GitHub → Actions → *Refresh data* → enable / *Run workflow*. |
 | A ticker under "Needs attention" | Renamed, delisted, or the ADR ended | Fix the symbol in the workbook and rebuild `universe.csv`. |
+| "Reported EPS (SEC filings)" refused (`403`), or missing entirely | The SEC wants a contact email from scripts; it comes from the repository secret `SEC_CONTACT` | GitHub → Settings → Secrets and variables → Actions → set `SEC_CONTACT` to an email address. It is sent only to sec.gov, never stored in the repository. Without it, EPS is worked out for every company. |
 
 Tunable settings (request pace, time budget, which S&P 500 growth figure is the headline,
 how many EPS years to show) are all in `pipeline/config.py`.

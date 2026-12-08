@@ -70,6 +70,8 @@ jobs:
         run: python -m unittest discover -s tests -t .
 
       - name: Fetch data
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}    # the SEC asks scripts for a contact email; sent to sec.gov only
         run: python -m pipeline.run ${{ (github.event_name == 'workflow_dispatch' && inputs.force) && '--force' || '' }}
 
       - name: Record a failure that happened outside the fetch

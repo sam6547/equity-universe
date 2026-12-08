@@ -35,7 +35,7 @@ _ANNUAL = ["TotalRevenue", "GrossProfit", "EBIT", "NetIncome", "NetIncomeCommonS
            "CashDividendsPaid", "StockholdersEquity", "CapitalStock", "AdditionalPaidInCapital", "TreasuryStock",
            # Since 7 Dec 2026 Yahoo no longer sends revenue, EPS, average share counts, market cap or enterprise
            # value to scripts. The series below are still sent and are what those figures are rebuilt from.
-           "OperatingRevenue", "PsRatio", "PeRatio"] + _BALANCE_EXTRA
+           "OperatingRevenue", "PsRatio", "PeRatio", "NetInterestIncome", "TotalPremiumsEarned"] + _BALANCE_EXTRA
 _QUARTERLY = ["TotalAssets", "CurrentAssets", "CurrentLiabilities", "TotalLiabilitiesNetMinorityInterest",
               "RetainedEarnings", "WorkingCapital", "StockholdersEquity", "CapitalStock", "AdditionalPaidInCapital",
               "TreasuryStock", "OperatingRevenue", "NetIncomeCommonStockholders", "OrdinarySharesNumber",
@@ -336,7 +336,7 @@ def reporting_currency(series):
 
 EV_CASH = "CashCashEquivalentsAndShortTermInvestments"
 # How a market cap was worked out when Yahoo sent none (see market_units).
-CAP_METHODS = ("hist", "nq", "ps", "pe", "shares")
+CAP_METHODS = ("hist", "nq", "dr", "ps", "pe", "shares")
 
 
 def _sum_quarters(points, end):
@@ -409,7 +409,7 @@ def market_units(series, closes, fx, trade_currency, price_scale=1.0):
 
 
 def fundamentals_fields(series, as_of, price=None, trade_currency="USD", fx=None, closes=None, cap_hints=(),
-                        price_scale=1.0, is_adr=False):
+                        price_scale=1.0, is_adr=False, adr_ratio=None, reported_eps=None):
     """Derived fundamentals for one ticker.
 
     `closes` are (date, close) points of the traded security, `cap_hints` fallbacks for its market
@@ -452,11 +452,33 @@ def fundamentals_fields(series, as_of, price=None, trade_currency="USD", fx=None
     fy = fiscal_year_ends(series)
     if fy:
         out["fy_end"] = fy[-1].isoformat()
-    eps_conv, eps_raw = {}, {}
+    eps_conv, eps_raw, eps_how = {}, {}, {}
+    # Diluted EPS as filed with the SEC (US companies and foreign SEC filers), per ordinary share.
+    sec_points, sec_cur = [], None
+    if reported_eps and reported_eps.get("by_end"):
+        sec_cur = reported_eps.get("cur")
+        sec_points = sorted(Point(dates.parse_date(d), float(v), sec_cur) for d, v in reported_eps["by_end"].items())
+        if sec_cur not in (rep, trade_currency):
+            sec_points = []          # a third currency: no exchange rate loaded for it
     for day in fy:
+        how = None
         eps = _near(series.get("annualDilutedEPS"), day)
         if eps is None:
             eps = _near(series.get("annualBasicEPS"), day)
+        if eps is None and sec_points:
+            eps = _near(sec_points, day, tolerance=10)
+            ni = _near(series.get("annualNetIncomeCommonStockholders"), day)
+            if ni is None:
+                ni = _near(series.get("annualNetIncome"), day)
+            check = compute.safe_div(ni, _near(series.get("annualOrdinarySharesNumber"), day))
+            if eps is not None and check and not 0.5 <= eps / check <= 2:
+                eps = None       # per ADS or per another share class (Berkshire files per Class A share): not comparable
+            if eps is not None:
+                how = "sec"
+                if sec_cur == trade_currency and converted:   # filed in the trading currency already
+                    label = str(dates.fiscal_label_year(day))
+                    eps_conv[label], eps_how[label] = compute.round_sig(eps, 5), how
+                    continue
         if eps is None:
             ni = _near(series.get("annualNetIncomeCommonStockholders"), day)
             if ni is None:
@@ -465,11 +487,13 @@ def fundamentals_fields(series, as_of, price=None, trade_currency="USD", fx=None
             if shares is None:   # year-end share count: close to, not the same as, the average used for EPS
                 shares = _near(series.get("annualOrdinarySharesNumber"), day)
                 if shares and ni is not None:
-                    out["eps_calc"] = 1
+                    how = "calc"
             eps = compute.safe_div(ni, shares)
         if eps is None:
             continue
         label = str(dates.fiscal_label_year(day))
+        if how:
+            eps_how[label] = how
         value = conv_avg(eps, day)
         if value is not None:
             eps_conv[label] = compute.round_sig(value, 5)
@@ -479,6 +503,10 @@ def fundamentals_fields(series, as_of, price=None, trade_currency="USD", fx=None
         out["eps_a"] = eps_conv
     if eps_raw:
         out["eps_ar"] = eps_raw
+    if eps_how:
+        out["eps_how"] = eps_how                       # per year: "sec" (filed) or "calc" (net income / shares)
+        if "calc" in eps_how.values():
+            out["eps_calc"] = 1
 
     # ---- valuation (already in the trading currency) -----------------
     mcap_pt = _closest(series.get("trailingMarketCap"), as_of)
@@ -496,9 +524,19 @@ def fundamentals_fields(series, as_of, price=None, trade_currency="USD", fx=None
             shares = Point(fy[-1], value, None) if value else None
         share_count = shares.value if shares is not None and shares.value > 0 else None
         found, loose = None, None
+        hints = [h for h in cap_hints or () if h and h[0] and h[0] > 0]
+        if adr_ratio and share_count and (not hints or hints[0][2] not in ("hist", "nq")):
+            # The depositary's published ratio, checked against the directory's own market cap where it
+            # gives one: a big gap means Yahoo counts shares on another basis (e.g. several classes).
+            units_r = share_count * adr_ratio
+            if hints and hints[0][2] == "dr" and abs(math.log(units_r / hints[0][0])) > math.log(1.25):
+                loose = (hints[0][0], hints[0][1], "dr", None)
+            else:
+                found = (units_r, shares.date, "dr", adr_ratio)
+            hints = []
         # Only the best hint is used (they come best first): a less trusted one that happens to give a
         # clean ratio must not override it.
-        for units, day, how in cap_hints or ():
+        for units, day, how in hints:
             if not units or units <= 0:
                 continue
             k = units_per_share(units, share_count)
@@ -530,10 +568,10 @@ def fundamentals_fields(series, as_of, price=None, trade_currency="USD", fx=None
             out["mu_d"] = day.isoformat() if hasattr(day, "isoformat") else day
     # EPS worked out here is per ordinary share; restate it per traded unit (ADR) like Yahoo did.
     k = out.get("adr_k")
-    if out.get("eps_calc") and k and k != 1.0:
-        out["eps_a"] = {y: compute.round_sig(v / k, 5) for y, v in (out.get("eps_a") or {}).items()}
-        if eps_raw:
-            out["eps_ar"] = {y: compute.round_sig(v / k, 5) for y, v in out["eps_ar"].items()}
+    if eps_how and k and k != 1.0:      # filed and worked-out EPS are per ordinary share: restate per ADR
+        for key in ("eps_a", "eps_ar"):
+            if out.get(key):
+                out[key] = {y: compute.round_sig(v / k, 5) if y in eps_how else v for y, v in out[key].items()}
     ev_pt = _closest(series.get("trailingEnterpriseValue"), as_of)
     if ev_pt:
         out["ev"] = compute.round_sig(_to_trade(ev_pt, trade_currency, fx, as_of), 6)
@@ -597,7 +635,10 @@ def fundamentals_fields(series, as_of, price=None, trade_currency="USD", fx=None
             return value
         return None if spot is None else value * scale * spot
 
-    if mcap is not None and "ev" not in out:
+    # Banks (net interest income, no current assets, no premiums): Yahoo gave no EV, as deposits make it meaningless.
+    is_bank = (balance("CurrentAssets") is None and bool(series.get("annualNetInterestIncome"))
+               and not series.get("annualTotalPremiumsEarned"))
+    if mcap is not None and "ev" not in out and not is_bank:
         # enterprise value = market cap + debt + minority interests + preferred - cash and short-term investments
         # (Yahoo's definition; checked against Yahoo's own figures from before it stopped sending them)
         # Companies with a classified balance sheet: cash and short-term investments. Insurers and other
@@ -609,7 +650,7 @@ def fundamentals_fields(series, as_of, price=None, trade_currency="USD", fx=None
         if debt is not None and cash is not None:
             extra = (balance("MinorityInterest") or 0.0) + (balance("PreferredStockEquity") or 0.0)
             net = to_trade_spot(debt + extra - cash)
-            if net is not None:
+            if net is not None and mcap + net > 0:
                 out["ev"] = compute.round_sig(mcap + net, 6)
                 out["ev_calc"] = 1
     ni_ttm, ni_date = None, None

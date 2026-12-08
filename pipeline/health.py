@@ -29,6 +29,11 @@ SOURCES = (
     {"id": "n", "label": "Listing & country", "source": "Nasdaq (stock screener)", "critical": False,
      "fields": "Country where the workbook has none; which tickers are exchange-listed",
      "fix": "Check api.nasdaq.com is up; see pipeline/sources/nasdaq.py (parse_screener)."},
+    {"id": "g", "label": "Reported EPS (SEC filings)", "source": "SEC EDGAR (XBRL company facts)", "critical": False,
+     "fields": "Diluted EPS as filed in annual reports, for companies that file with the SEC "
+               "(each ticker is re-checked every %d weeks)" % config.SEC_REFRESH_WEEKS,
+     "fix": "Check the SEC_CONTACT secret is set (the SEC refuses requests without a contact email) and that "
+            "data.sec.gov is up; see pipeline/sources/sec.py (parse_concept) if the format changed."},
 )
 
 # The standing list of gaps: what the workbook asks for that an automated job cannot deliver, why,
@@ -75,8 +80,9 @@ UNAVAILABLE = (
                "and P/E in the statement feed it gives scripts (they now come back empty for every ticker). The "
                "balance sheet, cash flow, net income, share counts and its quarterly valuation ratios are still sent.",
      "instead": "Worked out from what is still sent, and marked with a dotted underline: market cap = price x shares "
-                "outstanding (x the ADR ratio, read from Yahoo's last market cap, Nasdaq's, or Yahoo's price/sales "
-                "ratio); EV = market cap + debt - cash; EPS = net income / year-end shares; revenue (for Altman Z and "
+                "outstanding (x the ADR ratio, read from Yahoo's last market cap, Nasdaq's, the depositary banks' "
+                "published ratio, or Yahoo's price/sales ratio); EV = market cap + debt - cash; EPS = diluted EPS as "
+                "filed with the SEC where the company files there, otherwise net income / year-end shares; revenue (for Altman Z and "
                 "Piotroski) = operating revenue. Checked against Yahoo's last figures: market cap and EV are usually "
                 "within 1-2%, EPS within a few percent. A few newly added ADRs with no ratio to go on have no market cap.",
      "option": "Nasdaq's market cap is used where it lists the stock; for the rest a licensed fundamentals feed, or "

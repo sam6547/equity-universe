@@ -33,13 +33,26 @@
     p: { label: 'Sector & industry', source: 'Yahoo Finance', none: 'Yahoo Finance lists no sector for this symbol' },
     e: { label: 'EPS estimates', source: 'Nasdaq', none: 'Not covered - Nasdaq publishes analyst forecasts for exchange-listed stocks only' },
     a: { label: 'Adjusted EPS, last fiscal year', source: 'Nasdaq', none: 'Not available - Nasdaq publishes analyst figures for exchange-listed stocks only' },
-    n: { label: 'Listing & country', source: 'Nasdaq', none: 'Not listed on NYSE or Nasdaq' }
+    n: { label: 'Listing & country', source: 'Nasdaq', none: 'Not listed on NYSE or Nasdaq' },
+    g: { label: 'Reported EPS (SEC filings)', source: 'SEC EDGAR', none: 'Does not file annual reports with the SEC' }
   };
 
   var UNIT_NOTE = 'Check before relying on this: the per-share figures for this ticker do not reconcile with Yahoo\u2019s own P/E (a one-off item, or an ADR-ratio or currency mismatch in the source).';
   var DIV_NOTE = 'Check before relying on this: the last 12 months of dividends look very different from the year before (a one-off special payment, or holes in Yahoo\u2019s dividend history).';
   var EPS_CALC_NOTE = 'Worked out as net income \u00f7 shares outstanding at the year end: Yahoo stopped sending EPS on 7 Dec 2026. Usually within a few percent of the reported diluted EPS; further off after big buybacks, share issues or one-off items.';
   var EV_CALC_NOTE = 'Worked out as market cap + debt + minority interests + preferred \u2212 cash (and short-term investments, except for insurers and other financials): Yahoo stopped sending enterprise value on 7 Dec 2026.';
+  // How a reported EPS figure was obtained: 'sec' (as filed with the SEC), 'calc' (net income / shares), '' (Yahoo's own).
+  function epsHow(row, year) {
+    if (row.eps_how) return row.eps_how[year] || '';
+    return row.eps_calc ? 'calc' : '';
+  }
+  function epsBasis(row, year) {
+    var how = epsHow(row, year);
+    var per = isNum(row.adr_k) && Math.abs(row.adr_k - 1) > 1e-6 ? ', per ADR' : '';
+    if (how === 'sec') return 'Reported, diluted, as filed with the SEC' + per + ' (SEC EDGAR)';
+    if (how === 'calc') return 'Reported net income \u00f7 year-end shares' + per + ' (Yahoo Finance)';
+    return 'Reported, GAAP diluted (Yahoo Finance)';
+  }
   function adrWords(k) {
     if (!isNum(k) || Math.abs(k - 1) < 1e-6) return '';
     return k > 1 ? ' \u00d7 ' + fmtNum(k, k % 1 ? 2 : 0) + ' traded units per share' : ' \u00f7 ' + fmtNum(1 / k, (1 / k) % 1 > 0.01 ? 2 : 0) + ' shares per ADR';
@@ -564,8 +577,8 @@
           stale = isStale(row, 'e');
           if (stale) title += '\n' + staleTitle(row, 'e');
         } else if (e.kind === 'a') {
-          title = (row.eps_calc ? 'Reported net income \u00f7 shares · Yahoo Finance' : 'Reported (GAAP diluted) · Yahoo Finance') + (row.fcur ? ' · converted from ' + row.fcur : '');
-          if (row.eps_calc) { cls.push('alt'); title += '\n' + EPS_CALC_NOTE; }
+          title = epsBasis(row, c.eps) + (row.fcur ? ' · converted from ' + row.fcur : '');
+          if (epsHow(row, c.eps) === 'calc') { cls.push('alt'); title += '\n' + EPS_CALC_NOTE; }
           stale = isStale(row, 'f');
           if (stale) title += '\n' + staleTitle(row, 'f');
           if (row.unit_flag) { check = true; title += '\n' + UNIT_NOTE; }
@@ -849,7 +862,7 @@
     points.forEach(function (p) {
       var none = p.year >= +snap.as_of.slice(0, 4) && stCode(row, 'e') === 'n'
         ? 'No analyst forecast (' + (get(row, 'exch') === 'OTC' ? 'OTC tickers are not covered by Nasdaq' : 'none published by Nasdaq') + ')' : 'Not available';
-      var basis = !p.e ? none : p.e.kind === 'a' ? 'Reported, GAAP diluted (Yahoo Finance)'
+      var basis = !p.e ? none : p.e.kind === 'a' ? epsBasis(row, p.year)
         : p.e.kind === 'e' ? 'Analyst consensus' + (p.e.n ? ', ' + p.e.n + ' analyst' + (p.e.n === 1 ? '' : 's') : '') + ' (Nasdaq)'
           : 'Entered by hand' + (p.e.note ? ': ' + p.e.note : '');
       if (p.e && p.e.kind === 'a' && row.eps_ar && isNum(row.eps_ar[p.year])) basis += ' · ' + fmtNum(row.eps_ar[p.year], 2) + ' ' + row.fcur + ' as reported';

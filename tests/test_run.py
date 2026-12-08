@@ -545,6 +545,13 @@ class HealthRulesTest(unittest.TestCase):
         self.assertIn("Enterprise value", alerts[0])
         self.assertEqual(health.coverage_alerts({"price": 0.99}, None), [])
 
+    def test_sec_filings_fetched_when_never_tried(self):
+        base = {"s": "X", "st": {}, "ysector": "Tech"}             # snapshot from before the SEC source existed
+        self.assertTrue(snapshot.profile_due("X", WEEK2, base, WEEK1.isoformat(), "g"))
+        base["eps_sec"] = {"2025-12-31": 1.0}
+        due = [snapshot.profile_due("SYM%d" % i, WEEK2, dict(base, s="SYM%d" % i), WEEK1.isoformat(), "g") for i in range(200)]
+        self.assertTrue(0 < sum(due) < 200)                         # then staggered over two weeks
+
     def test_profile_refresh_is_staggered(self):
         base = {"s": "X", "ysector": "Tech"}
         due = [snapshot.profile_due("SYM%d" % i, WEEK2, base, WEEK1.isoformat()) for i in range(400)]

@@ -31,8 +31,8 @@ import traceback
 
 from . import compute, config, dates, health, manual, net, snapshot, universe
 from .result import Result, FAILED
-from .sources import macro as macro_src
-from .sources import nasdaq, yahoo
+from .sources import depositary, macro as macro_src
+from .sources import nasdaq, sec, yahoo
 
 Plan = collections.namedtuple("Plan", "row base base_as_of todo")
 MACRO_KEYS = tuple(health.MACRO_LABELS)
@@ -101,14 +101,21 @@ def refresh(args, started):
             row = copy.deepcopy(current)
             row.setdefault("st", {})
             todo = [ds for ds in snapshot.DATASETS if snapshot.needs_fetch(row, ds)]
+            if "g" in todo and not sec.enabled():
+                todo.remove("g")
             plan[symbol] = Plan(row, row, as_of_iso, todo)
         else:
             row = {"s": symbol, "st": {}}
             base = prev_rows.get(symbol)
             todo = list(snapshot.DATASETS)
-            if not snapshot.profile_due(symbol, as_of, base, prev_as_of):
-                todo.remove("p")
-                snapshot.carry(row, "p", base, prev_as_of, code="c")
+            for slow in ("p", "g"):
+                if slow == "g" and not sec.enabled():          # no SEC contact configured: keep what we had
+                    todo.remove(slow)
+                    if base and any(base.get(k) is not None for k in snapshot.DATASET_FIELDS[slow]):
+                        snapshot.carry(row, slow, base, prev_as_of, code="c")
+                elif not snapshot.profile_due(symbol, as_of, base, prev_as_of, slow):
+                    todo.remove(slow)
+                    snapshot.carry(row, slow, base, prev_as_of, code="c")
             plan[symbol] = Plan(row, base, prev_as_of, todo)
 
     macro = dict((existing or {}).get("macro") or {})
@@ -172,6 +179,21 @@ def refresh(args, started):
             return base.get("exch") in yahoo.LISTED_EXCHANGES or bool(base.get("eps_e"))
         return len(symbol) <= 4 or "/" in symbol
 
+    # ---- ADR ratios (one directory call, then any ratios due a check) ----
+    dr_directory, adr_ratios = None, depositary.load_table()
+    if any("f" in p.todo for p in plan.values()):
+        dr_directory, dr_error = depositary.fetch_universe(client)
+        log("DR directory: %s" % ("%d programs" % len(dr_directory) if dr_directory else "FAILED (%s)" % dr_error))
+        if dr_directory:
+            depositary.refresh(client, adr_ratios, dr_directory, list(plan), as_of, log)
+            depositary.save_table(adr_ratios)
+
+    # ---- SEC ticker -> company number (one call) -------------------------
+    sec_tickers, sec_error = None, ""
+    if any("g" in p.todo for p in plan.values()):
+        sec_tickers, sec_error = sec.fetch_tickers(client)
+        log("SEC company list: %s" % ("%d tickers" % len(sec_tickers) if sec_tickers else "FAILED (%s)" % sec_error))
+
     # ---- per-ticker fetches --------------------------------------------
     def guarded(fn, *fn_args):
         try:
@@ -199,6 +221,13 @@ def refresh(args, started):
                 out["a"] = guarded(nasdaq.fetch_growth, client, symbol)
             else:
                 out["a"] = Result.no_data("OTC-traded: not covered by Nasdaq analyst forecasts")
+        if "g" in todo:
+            if sec_tickers is None:
+                out["g"] = Result(FAILED, None, sec_error or "SEC company list unavailable", "error")
+            else:
+                cik = sec_tickers.get(sec.sec_key(symbol))
+                out["g"] = guarded(sec.fetch_eps, client, cik, as_of) if cik else \
+                    Result.no_data("does not file annual reports with the SEC")
         return symbol, out
 
     results = {}
@@ -261,7 +290,7 @@ def refresh(args, started):
                                           "nsector": entry.get("sector"), "nindustry": entry.get("industry"),
                                           "nmcap": entry.get("mcap")})
 
-        for ds in ("q", "p", "e", "n"):
+        for ds in ("q", "p", "e", "n", "g"):      # g (SEC filings) before f, which uses them
             if ds in out:
                 note(errors, ds, symbol, out[ds])
                 snapshot.apply_result(row, ds, out[ds], p.base, p.base_as_of)
@@ -271,8 +300,11 @@ def refresh(args, started):
             if outcome.is_ok:
                 q = out.get("q")
                 closes = q.data.get("_closes") if q is not None and q.is_ok else None
-                hints = cap_hints(row, p.base, history_units, closes)
-                outcome = guarded(build_fundamentals, outcome.data, as_of, row, books, fx_failed, closes, hints)
+                hints = cap_hints(row, p.base, history_units, closes, (dr_directory or {}).get(symbol))
+                ratio = (adr_ratios.get(symbol) or {}).get("k")
+                filed = {"cur": row.get("eps_sec_cur"), "by_end": row["eps_sec"]} if row.get("eps_sec") else None
+                outcome = guarded(build_fundamentals, outcome.data, as_of, row, books, fx_failed, closes, hints, ratio,
+                                  filed)
             note(errors, "f", symbol, outcome)
             snapshot.apply_result(row, "f", outcome, p.base, p.base_as_of)
 
@@ -358,10 +390,10 @@ def is_adr_symbol(symbol):
 
 # How much a market-value-per-unit source is trusted (lower is better). Yahoo's own past market cap
 # beats Nasdaq's (whose share counts are sometimes out of date), which beats a ratio-based estimate.
-_HINT_RANK = {"hist": 0, "nq": 1, "ps": 2, "pe": 2, "shares": 3}
+_HINT_RANK = {"hist": 0, "nq": 1, "dr": 2, "ps": 3, "pe": 3, "shares": 4}
 
 
-def cap_hints(row, base, history_units, closes=None):
+def cap_hints(row, base, history_units, closes=None, directory_entry=None):
     """Fallbacks for a ticker's market value per unit of price, best first: (units, date, method).
 
     A unit count worked out on an earlier day keeps the method it came from, so a ratio first
@@ -383,11 +415,14 @@ def cap_hints(row, base, history_units, closes=None):
             hints.append((source["mu"], source.get("mu_d"), source["mcap_how"]))
     if row.get("nmcap") and compute.is_num(price) and price > 0:
         hints.append((row["nmcap"] / (price * scale), None, "nq"))
+    d = directory_entry or {}
+    if d.get("gmc") and d.get("price"):
+        hints.append((d["gmc"] / d["price"], None, "dr"))   # the DR directory's market cap / DR price
     hints.sort(key=lambda h: _HINT_RANK[h[2]])     # stable: fresh history before carried, same rank
     return hints
 
 
-def build_fundamentals(series, as_of, row, books, fx_failed, closes=None, hints=()):
+def build_fundamentals(series, as_of, row, books, fx_failed, closes=None, hints=(), adr_ratio=None, reported_eps=None):
     """Statement series -> dashboard fields, converted into the currency the stock trades in."""
     trade, price_scale = yahoo.split_currency(row.get("cur") or "USD")
     rep, _scale = yahoo.split_currency(yahoo.reporting_currency(series))
@@ -395,7 +430,8 @@ def build_fundamentals(series, as_of, row, books, fx_failed, closes=None, hints=
         return Result(FAILED, None, "exchange rate %s->%s unavailable" % (rep, trade), "fx")
     fields = yahoo.fundamentals_fields(series, as_of, price=row.get("price"), trade_currency=trade,
                                        fx=books.get(trade) or compute.FxBook(trade), closes=closes,
-                                       cap_hints=hints, price_scale=price_scale, is_adr=is_adr_symbol(row["s"]))
+                                       cap_hints=hints, price_scale=price_scale, is_adr=is_adr_symbol(row["s"]),
+                                       adr_ratio=adr_ratio, reported_eps=reported_eps)
     if "feps" not in fields and row.get("eps_e") and compute.is_num(row.get("price")):
         # Yahoo's forward P/E (which gave next year's consensus for every ticker) is no longer sent:
         # use Nasdaq's consensus for the first fiscal year after the last reported one.

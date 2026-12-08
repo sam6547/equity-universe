@@ -2,7 +2,7 @@ import datetime as dt
 import unittest
 
 from pipeline import compute, dates, run
-from pipeline.sources import macro, nasdaq, yahoo
+from pipeline.sources import macro, nasdaq, sec, yahoo
 
 from . import fakes
 
@@ -467,3 +467,131 @@ class CapHintOrderTest(unittest.TestCase):
         hints = [(34.0, "2026-11-02", "hist"), (25.0, None, "nq")]
         out = yahoo.fundamentals_fields(RestrictedFeedTest().series(), AS_OF, price=10.0, cap_hints=hints)
         self.assertEqual(out["mcap"], 340)                          # not Nasdaq's clean-looking 250
+
+
+class BankAndRatioTest(unittest.TestCase):
+    def test_bank_gets_no_enterprise_value(self):
+        series = RestrictedFeedTest().series(financial=True)
+        series["annualNetInterestIncome"] = [yahoo.Point(dt.date(2025, 12, 31), 50.0, "USD")]
+        self.assertNotIn("ev", yahoo.fundamentals_fields(series, AS_OF, price=100.0))
+        series["annualTotalPremiumsEarned"] = [yahoo.Point(dt.date(2025, 12, 31), 80.0, "USD")]   # an insurer
+        self.assertEqual(yahoo.fundamentals_fields(series, AS_OF, price=100.0)["ev"], 2850)
+
+    def test_published_adr_ratio(self):
+        out = yahoo.fundamentals_fields(RestrictedFeedTest().series(), AS_OF, price=25.0, is_adr=True, adr_ratio=4.0)
+        self.assertEqual((out["mcap"], out["mcap_how"], out["adr_k"]), (2500, "dr", 4.0))
+        # the directory's own market cap disagrees by far more than 25%: Yahoo counts shares differently
+        out = yahoo.fundamentals_fields(RestrictedFeedTest().series(), AS_OF, price=25.0, is_adr=True, adr_ratio=0.25,
+                                        cap_hints=[(100.0, None, "dr")])
+        self.assertEqual(out["mcap"], 2500)
+        self.assertEqual(out["adr_k"], 4.0)
+        # Yahoo's own past market cap outranks the directory
+        out = yahoo.fundamentals_fields(RestrictedFeedTest().series(), AS_OF, price=25.0, is_adr=True, adr_ratio=8.0,
+                                        cap_hints=[(100.0, "2026-11-02", "hist")])
+        self.assertEqual(out["mcap_how"], "hist")
+
+    def test_parse_ratio(self):
+        from pipeline.sources import depositary
+        self.assertEqual(depositary.parse_ratio("1 : 4"), 0.25)
+        self.assertEqual(depositary.parse_ratio("100:1"), 100.0)
+        self.assertIsNone(depositary.parse_ratio("n/a"))
+        self.assertIsNone(depositary.parse_ratio("0:1"))
+
+
+class SecEpsTest(unittest.TestCase):
+    """Diluted EPS as filed with the SEC fills the years Yahoo no longer sends EPS for."""
+
+    def setUp(self):
+        self.series = RestrictedFeedTest().series()
+        self.fy = sorted(p[0] for p in self.series["annualNetIncome"])
+
+    def filed(self, cur="USD"):
+        return {"cur": cur, "by_end": {self.fy[-1].isoformat(): 5.05, (self.fy[-2] + dt.timedelta(days=3)).isoformat(): 4.31}}
+
+    def test_filed_figures_win_over_the_worked_out_ones(self):
+        out = yahoo.fundamentals_fields(self.series, AS_OF, price=100.0, reported_eps=self.filed())
+        self.assertEqual(out["eps_a"]["2025"], 5.05)
+        self.assertEqual(out["eps_a"]["2024"], 4.31)            # a few days off the fiscal year end still matches
+        self.assertEqual(out["eps_a"]["2023"], 4.4)             # not filed: net income / shares
+        self.assertEqual(out["eps_how"], {"2025": "sec", "2024": "sec", "2023": "calc", "2022": "calc"})
+        self.assertEqual(out["eps_calc"], 1)
+
+    def test_all_years_filed_leaves_nothing_worked_out(self):
+        by_end = {d.isoformat(): 4.1 + 0.4 * i for i, d in enumerate(self.fy)}
+        out = yahoo.fundamentals_fields(self.series, AS_OF, price=100.0, reported_eps={"cur": "USD", "by_end": by_end})
+        self.assertEqual(set(out["eps_how"].values()), {"sec"})
+        self.assertEqual(out["eps_a"]["2025"], 5.3)
+
+    def test_filed_eps_per_share_becomes_per_adr(self):
+        out = yahoo.fundamentals_fields(self.series, AS_OF, price=25.0, cap_hints=[(101.0, "2026-11-23", "hist")],
+                                        is_adr=True, reported_eps=self.filed())
+        self.assertEqual(out["eps_a"]["2025"], 1.2625)          # 5.05 per share / 4 ADRs per share
+
+    def test_figure_for_another_share_class_is_not_used(self):
+        by_end = {self.fy[-1].isoformat(): 7800.0}               # e.g. per Class A share, 1,500 B shares each
+        out = yahoo.fundamentals_fields(self.series, AS_OF, price=100.0, reported_eps={"cur": "USD", "by_end": by_end})
+        self.assertEqual(out["eps_a"]["2025"], 5.2)
+        self.assertEqual(out["eps_how"]["2025"], "calc")
+
+    def test_figures_in_a_third_currency_are_not_used(self):
+        out = yahoo.fundamentals_fields(self.series, AS_OF, price=100.0, reported_eps=self.filed("GBP"))
+        self.assertEqual(out["eps_a"]["2025"], 5.2)
+        self.assertEqual(out["eps_how"]["2025"], "calc")
+
+
+class SecParseTest(unittest.TestCase):
+    def fact(self, start, end, val, form="10-K", filed="2025-02-01"):
+        return {"start": start, "end": end, "val": val, "form": form, "filed": filed}
+
+    def test_full_years_only_latest_filing_wins(self):
+        payload = {"units": {"USD/shares": [
+            self.fact("2023-01-01", "2023-12-31", 2.10, filed="2024-02-01"),
+            self.fact("2023-01-01", "2023-12-31", 2.05, filed="2025-02-01"),     # restated as a comparative
+            self.fact("2024-01-01", "2024-12-31", 2.50),
+            self.fact("2024-10-01", "2024-12-31", 0.70),                         # a quarter inside the 10-K
+            self.fact("2024-01-01", "2024-06-30", 1.20, form="10-Q"),
+        ]}}
+        self.assertEqual(sec.parse_concept(payload), {"cur": "USD", "by_end": {"2023-12-31": 2.05, "2024-12-31": 2.50}})
+
+    def test_foreign_filer_currency(self):
+        payload = {"units": {"JPY/shares": [self.fact("2024-04-01", "2025-03-31", 310.5, form="20-F")]}}
+        self.assertEqual(sec.parse_concept(payload)["cur"], "JPY")
+
+    def test_unknown_layout_raises(self):
+        with self.assertRaises(ValueError):
+            sec.parse_concept({"facts": {}})
+
+    def test_ticker_list(self):
+        payload = {"0": {"cik_str": 320193, "ticker": "AAPL"}, "1": {"cik_str": 1067983, "ticker": "BRK-B"},
+                   "2": {"cik_str": 999, "ticker": "AAPL"}}
+        self.assertEqual(sec.parse_tickers(payload), {"AAPL": 320193, "BRK-B": 1067983})
+        self.assertEqual(sec.sec_key("BRK/B"), "BRK-B")
+
+
+class SecFetchTest(unittest.TestCase):
+    def client(self, responses):
+        from . import test_net
+        return test_net.make(responses)
+
+    def test_next_tag_tried_when_one_is_missing(self):
+        body = ('{"units": {"USD/shares": [{"start": "2025-01-01", "end": "2025-12-31", "val": 3.0, '
+                '"form": "10-K", "filed": "2026-02-01"}]}}').encode()
+        client, transport, _ = self.client([(404, b"{}"), (200, body)])
+        found = sec.fetch_eps(client, 320193, AS_OF)
+        self.assertTrue(found.is_ok)
+        self.assertEqual(found.data["eps_sec"], {"2025-12-31": 3.0})
+        self.assertIn("CIK0000320193/us-gaap/EarningsPerShareDiluted", transport.calls[0][0])
+        self.assertIn("ifrs-full/DilutedEarningsLossPerShare", transport.calls[1][0])
+
+    def test_contact_sent_to_the_sec_only(self):
+        from pipeline import config
+        saved = config.SEC_CONTACT
+        config.SEC_CONTACT = "someone@example.com"
+        try:
+            client, transport, _ = self.client([(200, b"{}")])
+            client.get(sec.TICKERS_URL)
+            client.get("https://query1.finance.yahoo.com/v8/finance/chart/A")
+        finally:
+            config.SEC_CONTACT = saved
+        self.assertTrue(transport.calls[0][1]["User-Agent"].endswith(" someone@example.com"))
+        self.assertNotIn("@", transport.calls[1][1]["User-Agent"])

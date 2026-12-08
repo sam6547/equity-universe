@@ -30,13 +30,16 @@ DATASET_FIELDS = {
           "dy", "div_ttm", "dg5", "dg5_old", "div_freq", "div_last", "div_lapsed", "div_gap", "div_odd"),
     "f": ("fcur", "fx", "fx_missing", "fy_end", "eps_a", "eps_ar", "mcap", "val_date", "ev", "pe", "fpe", "peg", "feps",
           "ebitda", "ebitda_b", "fcf", "fcf_b", "eps_ttm", "unit_flag", "z", "zx", "z_miss", "z_est", "f", "ft",
-          "dy_cf", "dy_cf_b", "eps_calc", "mcap_how", "mu", "mu_d", "ev_calc", "feps_src", "adr_k"),
+          "dy_cf", "dy_cf_b", "eps_calc", "eps_how", "mcap_how", "mu", "mu_d", "ev_calc", "feps_src", "adr_k"),
     "p": ("ysector", "yindustry"),
     "e": ("eps_e",),
     "a": ("eps_adj",),
     "n": ("ncountry", "nsector", "nindustry", "nmcap"),
+    "g": ("eps_sec", "eps_sec_cur", "cik"),
 }
-DATASETS = ("q", "f", "p", "e", "a", "n")
+DATASETS = ("q", "f", "p", "e", "a", "n", "g")
+# Datasets that change slowly and are re-fetched every few weeks (staggered), not daily.
+SLOW_WEEKS = {"p": config.PROFILE_REFRESH_WEEKS, "g": config.SEC_REFRESH_WEEKS}
 _DERIVED = ("name", "country", "country_alt", "sector", "industry", "src", "mcap_src", "dy_src")
 # A dataset field that resolve_identity() may fill from another dataset -> the marker saying it did.
 _FALLBACK_MARKER = {"mcap": "mcap_src", "dy": "dy_src"}
@@ -153,12 +156,12 @@ def data_date(row, dataset, snap_as_of):
     return snap_as_of
 
 
-def profile_due(symbol, as_of, base_row, base_as_of):
-    """Sector/industry is refreshed every few weeks, staggered so the load is spread evenly."""
-    if not base_row or not has_values(base_row, "p") or not base_as_of:
+def profile_due(symbol, as_of, base_row, base_as_of, dataset="p"):
+    """Slow datasets (sector/industry, SEC filings) are refreshed every few weeks, staggered so the load is spread evenly."""
+    if not base_row or not has_values(base_row, dataset) or not base_as_of or needs_fetch(base_row, dataset):
         return True
-    age_days = (as_of - dates.parse_date(data_date(base_row, "p", base_as_of))).days
-    weeks = config.PROFILE_REFRESH_WEEKS
+    age_days = (as_of - dates.parse_date(data_date(base_row, dataset, base_as_of))).days
+    weeks = SLOW_WEEKS[dataset]
     if age_days >= (weeks + 1) * 7:
         return True
     slot = (as_of.toordinal() // 7 + zlib.crc32(symbol.encode("utf-8"))) % weeks

@@ -186,7 +186,10 @@ class Client(object):
     def get(self, url, accept="application/json, text/csv, */*", block_retries=2, error_retries=2):
         # type: (str, str, int, int) -> Response
         host = self.host_for_url(url)
-        headers = {"User-Agent": self.user_agent, "Accept": accept, "Accept-Encoding": "gzip"}
+        agent = self.user_agent
+        if host.name == "sec" and config.SEC_CONTACT:
+            agent = "%s %s" % (agent, config.SEC_CONTACT)      # the SEC's rule: say who you are
+        headers = {"User-Agent": agent, "Accept": accept, "Accept-Encoding": "gzip"}
         blocked_tries = 0
         error_tries = 0
         while True:

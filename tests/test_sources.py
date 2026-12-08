@@ -1,7 +1,7 @@
 import datetime as dt
 import unittest
 
-from pipeline import compute, dates
+from pipeline import compute, dates, run
 from pipeline.sources import macro, nasdaq, yahoo
 
 from . import fakes
@@ -351,3 +351,98 @@ class MacroTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+GONE = ("TotalRevenue", "DilutedEPS", "BasicEPS", "DilutedAverageShares", "BasicAverageShares", "EBITDA", "MarketCap",
+        "EnterpriseValue", "PeRatio", "ForwardPeRatio", "PegRatio")
+
+
+class RestrictedFeedTest(unittest.TestCase):
+    """Since 7 Dec 2026 Yahoo withholds revenue, EPS, average shares, market cap and EV from scripts."""
+
+    def series(self, financial=False, **kw):
+        raw = fakes.company_series(AS_OF, **kw)
+        for name in list(raw):
+            if name in {p + g for p in ("annual", "quarterly", "trailing") for g in GONE}:
+                del raw[name]
+        q = (AS_OF - dt.timedelta(days=45)).isoformat()
+        cur = kw.get("currency", "USD")
+        fy = sorted(d for d, _v, _c in raw["annualNetIncome"])
+        raw["annualOperatingRevenue"] = [(d, v, cur) for d, v in zip(fy, (900, 950, 1000, 1100))]
+        raw["trailingOperatingRevenue"] = [(q, 1150.0, cur)]
+        raw["trailingNetIncomeCommonStockholders"] = [(q, 125.0, cur)]
+        raw["quarterlyOrdinarySharesNumber"] = [(q, 25.0, cur)]
+        raw["quarterlyTotalDebt"] = [(q, 500.0, cur)]
+        raw["quarterlyCashAndCashEquivalents"] = [(q, 150.0, cur)]
+        raw["quarterlyCashCashEquivalentsAndShortTermInvestments"] = [(q, 200.0, cur)]
+        if financial:
+            for name in [n for n in raw if "CurrentAssets" in n or "WorkingCapital" in n]:
+                del raw[name]
+        return yahoo.parse_timeseries(fakes.timeseries_payload(raw))
+
+    def test_ordinary_share_rebuilt_from_share_count(self):
+        out = yahoo.fundamentals_fields(self.series(), AS_OF, price=100.0)
+        self.assertEqual(out["mcap"], 2500)                    # 25 shares x 100
+        self.assertEqual(out["mcap_how"], "shares")
+        self.assertEqual(out["ev"], 2800)                       # + debt 500 - cash and short-term investments 200
+        self.assertEqual(out["ev_calc"], 1)
+        self.assertEqual(out["eps_a"], {"2022": 4.0, "2023": 4.4, "2024": 4.8, "2025": 5.2})   # net income / shares
+        self.assertEqual(out["eps_calc"], 1)
+        self.assertEqual(out["eps_ttm"], 5.0)
+        self.assertEqual(out["pe"], 20.0)                       # 2500 / 125
+        self.assertIsNotNone(out.get("z"))                      # revenue comes from operating revenue
+        self.assertIsNotNone(out.get("f"))
+
+    def test_financial_company_subtracts_cash_only(self):
+        out = yahoo.fundamentals_fields(self.series(financial=True), AS_OF, price=100.0)
+        self.assertEqual(out["ev"], 2850)                       # 2500 + 500 - 150
+
+    def test_adr_ratio_from_an_earlier_market_cap(self):
+        # an earlier market cap implies 100 traded units over 25 ordinary shares: 4 ADRs per share
+        out = yahoo.fundamentals_fields(self.series(), AS_OF, price=25.0, cap_hints=[(101.0, "2026-11-23", "hist")],
+                                        is_adr=True)
+        self.assertEqual(out["adr_k"], 4.0)
+        self.assertEqual(out["mcap"], 2500)                     # 25 shares x 4 x 25
+        self.assertEqual(out["mcap_how"], "hist")
+        self.assertEqual(out["eps_a"]["2025"], 1.3)             # 130 / (25 x 4)
+        self.assertEqual(out["eps_ttm"], 1.25)
+
+    def test_unusual_ratio_keeps_the_exact_units(self):
+        out = yahoo.fundamentals_fields(self.series(), AS_OF, price=10.0, cap_hints=[(34.0, "2026-11-23", "hist")],
+                                        is_adr=True)
+        self.assertEqual(out["mcap"], 340)
+        self.assertAlmostEqual(out["adr_k"], 34.0 / 25, places=5)
+
+    def test_adr_without_anything_to_go_on_has_no_market_cap(self):
+        out = yahoo.fundamentals_fields(self.series(), AS_OF, price=25.0, is_adr=True)
+        self.assertNotIn("mcap", out)
+        self.assertNotIn("ev", out)
+        self.assertEqual(out["eps_a"]["2025"], 5.2)             # per ordinary share, as there is no ratio
+
+    def test_ratio_from_price_to_sales(self):
+        series = self.series()
+        day = AS_OF - dt.timedelta(days=45)
+        series["quarterlyPsRatio"] = [yahoo.Point(day, 2500.0 * 1.04 / 1150.0, None)]   # a bit off, as in practice
+        closes = [(day, 100.0), (AS_OF, 110.0)]
+        out = yahoo.fundamentals_fields(series, AS_OF, price=27.5, closes=[(d, c / 4) for d, c in closes], is_adr=True)
+        self.assertEqual(out["adr_k"], 4.0)
+        self.assertEqual(out["mcap_how"], "ps")
+        self.assertEqual(out["mcap"], 2750)
+
+    def test_units_per_share(self):
+        self.assertEqual(yahoo.units_per_share(1e9, 4e9), 0.25)
+        self.assertEqual(yahoo.units_per_share(4.1e9, 4e9), 1.0)
+        self.assertIsNone(yahoo.units_per_share(1.37e9, 1e9))
+        self.assertEqual(yahoo.units_per_share(0.58, 1.0, tolerance=0.2), 0.5)
+        self.assertIsNone(yahoo.units_per_share(0.41, 1.0, tolerance=0.2))   # between 1/2 and 1/3: ambiguous
+        self.assertIsNone(yahoo.units_per_share(None, 1.0))
+
+
+class ForwardEpsFallbackTest(unittest.TestCase):
+    def test_nasdaq_consensus_fills_next_year(self):
+        series = RestrictedFeedTest().series()
+        row = {"s": "TEST", "price": 120.0, "cur": "USD", "eps_e": {"2026": [6.0, 5], "2027": [6.6, 4]}}
+        outcome = run.build_fundamentals(series, AS_OF, row, {}, set())
+        self.assertEqual(outcome.data["feps"], 6.0)
+        self.assertEqual(outcome.data["feps_src"], "nq")
+        self.assertEqual(outcome.data["fpe"], 20.0)

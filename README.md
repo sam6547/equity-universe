@@ -19,14 +19,14 @@ universe.csv ──▶ pipeline/ (Python, standard library only) ──▶ site/
 | Symbol, Company name, Price, Exchange | Yahoo Finance chart data (Friday's close for the week) |
 | Sector, Industry | Yahoo Finance search; the workbook's own label if Yahoo has none |
 | Country | The workbook's label; Nasdaq's listing where the workbook is blank |
-| 2023 – 2025 EPS (reported) | Yahoo Finance income statements - GAAP diluted EPS |
+| 2023 – 2025 EPS (reported) | Yahoo Finance income statements - GAAP diluted EPS. Since 7 Dec 2026 Yahoo no longer sends EPS, so it is worked out as net income ÷ year-end shares (per ADR for ADRs) and shown with a dotted underline |
 | 2026 – 2030 EPS (estimates) | Nasdaq analyst forecasts - consensus for the next 3-4 fiscal years, **exchange-listed stocks only** |
 | "Last FY adj." EPS | The latest reported year on the analysts' adjusted basis (worked out from Nasdaq's forecast growth figures) - the like-for-like starting point for the estimates. Exchange-listed stocks only |
-| "Next FY" EPS | Yahoo's next-year consensus, recovered from price ÷ forward P/E (covers many OTC tickers too) |
-| Market cap, Enterprise value | Yahoo Finance valuation measures |
+| "Next FY" EPS | Until 7 Dec 2026 Yahoo's next-year consensus (price ÷ forward P/E), which covered OTC tickers too. Yahoo no longer sends it: now Nasdaq's consensus, exchange-listed stocks only |
+| Market cap, Enterprise value | Until 7 Dec 2026 Yahoo's valuation measures. Now worked out (dotted underline): market cap = price × shares outstanding × the ADR ratio (read from Yahoo's last market cap, Nasdaq's, or Yahoo's price/sales ratio); EV = market cap + debt + minority interests + preferred − cash. Checked against Yahoo's last figures: usually within 1–2% |
 | EBITDA, Free cash flow | Yahoo Finance statements, trailing twelve months |
 | Dividend yield, 5-year dividend growth | Calculated from Yahoo's dividend history. Where that history has holes (many Japanese ADRs), yield comes from the cash-flow statement instead: dividends paid ÷ market value |
-| Altman Z, Piotroski F | **Calculated here** from Yahoo's statements (formulas in `pipeline/compute.py`). Where a company reports no separate retained-earnings line, Z uses total reserves |
+| Altman Z, Piotroski F | **Calculated here** from Yahoo's statements (formulas in `pipeline/compute.py`). Where a company reports no separate retained-earnings line, Z uses total reserves. Revenue is operating revenue since Yahoo stopped sending total revenue |
 | CAGR of S&P 500 | Yahoo Finance index history (FRED as backup) |
 | 10-year Treasury yield | U.S. Treasury (FRED as backup) |
 | Inflation (CPI) | Bureau of Labor Statistics (FRED as backup) |
@@ -51,7 +51,8 @@ What that costs, column by column (the dashboard's *Data health* tab carries the
 | Wanted | Shown instead | The gap |
 |---|---|---|
 | GuruFocus "EPS without NRI", past years | GAAP diluted EPS per year, plus the latest year on the analysts' adjusted basis (listed stocks) | GAAP includes one-off items; no adjusted figure for OTC tickers or for older years |
-| EPS estimates to 2030, every ticker | Nasdaq consensus, 3-4 years, listed stocks; one implied forward year for most OTC tickers | No per-year estimates for OTC ADRs (about 45% of the list); fifth year usually blank |
+| EPS estimates to 2030, every ticker | Nasdaq consensus, 3-4 years, listed stocks | No estimates at all for OTC ADRs (about 45% of the list) since Yahoo stopped sending forward P/E on 7 Dec 2026; fifth year usually blank |
+| Yahoo's reported EPS, market cap, EV, P/E (withheld since 7 Dec 2026) | Worked out from the balance sheet, net income, share counts and price (see above) | EPS uses year-end rather than average shares, so it can be a few percent off; newly added ADRs with no ADR ratio to go on have no market cap |
 | GuruFocus Z-Score / F-Score | Calculated from statements | Small differences; Z blank for banks and insurers; F blank where a test cannot be calculated |
 | Yahoo levered free cash flow, Yahoo EBITDA | Free cash flow (operating cash flow − capex), EBITDA excluding unusual items | Same filings, different definitions: a few percent apart |
 | Country from Yahoo's profile | Workbook label, else Nasdaq's listing record | Only as good as those two |

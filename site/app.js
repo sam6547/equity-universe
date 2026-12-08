@@ -38,6 +38,19 @@
 
   var UNIT_NOTE = 'Check before relying on this: the per-share figures for this ticker do not reconcile with Yahoo\u2019s own P/E (a one-off item, or an ADR-ratio or currency mismatch in the source).';
   var DIV_NOTE = 'Check before relying on this: the last 12 months of dividends look very different from the year before (a one-off special payment, or holes in Yahoo\u2019s dividend history).';
+  var EPS_CALC_NOTE = 'Worked out as net income \u00f7 shares outstanding at the year end: Yahoo stopped sending EPS on 7 Dec 2026. Usually within a few percent of the reported diluted EPS; further off after big buybacks, share issues or one-off items.';
+  var EV_CALC_NOTE = 'Worked out as market cap + debt + minority interests + preferred \u2212 cash (and short-term investments, except for insurers and other financials): Yahoo stopped sending enterprise value on 7 Dec 2026.';
+  function adrWords(k) {
+    if (!isNum(k) || Math.abs(k - 1) < 1e-6) return '';
+    return k > 1 ? ' \u00d7 ' + fmtNum(k, k % 1 ? 2 : 0) + ' traded units per share' : ' \u00f7 ' + fmtNum(1 / k, (1 / k) % 1 > 0.01 ? 2 : 0) + ' shares per ADR';
+  }
+  function mcapNote(row) {
+    var how = { hist: 'the ADR ratio is taken from Yahoo\u2019s last market cap', nq: 'checked against Nasdaq\u2019s market cap',
+      ps: 'the ADR ratio is read from Yahoo\u2019s price/sales ratio', pe: 'the ADR ratio is read from Yahoo\u2019s P/E',
+      carried: 'the ratio is the one worked out on an earlier day', shares: 'assumes one share per traded unit' }[row.mcap_how] || '';
+    return 'Worked out: today\u2019s price \u00d7 shares outstanding' + adrWords(row.adr_k) + (how ? ' (' + how + ')' : '') +
+      '. Yahoo stopped sending market caps on 7 Dec 2026.';
+  }
   var Z_EST_NOTE = 'This company does not report retained earnings separately in the source, so total reserves (equity less paid-in capital) were used. That tends to raise the score slightly.';
   function cfYieldNote(row) {
     return 'From the cash-flow statement: dividends paid (' + (row.dy_cf_b ? basisWords(row.dy_cf_b) : 'latest year') + ') \u00f7 market value. Used because Yahoo\u2019s per-share dividend history for this ticker stops on ' +
@@ -168,7 +181,7 @@
       { key: 'eps_adj', label: 'Last FY adj.', group: 'eps', ds: 'a', adj: true,
         title: 'The latest reported fiscal year\u2019s EPS on the analysts\u2019 (adjusted) basis - the like-for-like starting point for the estimates. Exchange-listed tickers only; for REITs analysts quote funds from operations.' },
       { key: 'feps', label: 'Next FY*', group: 'eps', ds: 'f', fmt: function (v) { return fmtNum(v, 2); }, est: true,
-        title: 'Next-fiscal-year consensus EPS implied by Yahoo’s forward P/E (price ÷ forward P/E). Covers OTC tickers that have no Nasdaq forecast.' },
+        title: 'Next-fiscal-year consensus EPS. Until 7 Dec 2026 this came from Yahoo’s forward P/E and covered OTC tickers too; Yahoo no longer sends it, so it is now Nasdaq’s consensus (exchange-listed tickers only).' },
       { key: 'mcap', label: 'Market cap', group: 'val', ds: 'f', fmt: function (v, r) { return fmtMoney(v, cur(r)); } },
       { key: 'ev', label: 'Enterprise value', group: 'val', ds: 'f', fmt: function (v, r) { return fmtMoney(v, cur(r)); } },
       { key: 'ebitda', label: 'EBITDA', group: 'val', ds: 'f', fmt: function (v, r) { return fmtMoney(v, cur(r)); },
@@ -594,6 +607,10 @@
         if (!o && c.key === 'dg5' && row.dg5_old) { cls.push('alt'); title = oldGrowthNote(row); }
         if (!o && c.key === 'z' && row.z_est) { cls.push('alt'); title = (title ? title + '\n' : '') + Z_EST_NOTE; }
         if (c.key === 'mcap' && row.mcap_src === 'nq') title = 'From Nasdaq (Yahoo had no figure)';
+        if (!o && c.key === 'mcap' && row.mcap_how) { cls.push('alt'); title = mcapNote(row); }
+        if (!o && c.key === 'ev' && row.ev_calc) { cls.push('alt'); title = EV_CALC_NOTE; }
+        if (!o && c.eps && row.eps_calc && (epsAt(row, c.eps) || {}).kind === 'a') { cls.push('alt'); title = (title ? title + '\n' : '') + EPS_CALC_NOTE; }
+        if (c.key === 'feps' && row.feps_src === 'nq') title = 'Nasdaq consensus for the next fiscal year';
         if (c.ds && !o && isStale(row, c.ds) && !(c.key === 'name' && !row.yname)) {
           stale = true;
           title = (title && !c.text ? title + '\n' : '') + staleTitle(row, c.ds);
@@ -660,6 +677,9 @@
       else if (r.div_gap) notes.push('No dividend on record at Yahoo since ' + r.div_last);
       if (r.dg5_old) notes.push('Dividend growth measured to ' + r.div_last);
       if (r.z_est) notes.push('Z-score uses total reserves for retained earnings');
+      if (r.mcap_how) notes.push('Market cap = price x shares' + (isNum(r.adr_k) && r.adr_k !== 1 ? ' x ' + (+r.adr_k.toFixed(4)) + ' units per share' : ''));
+      if (r.ev_calc) notes.push('EV = market cap + debt - cash');
+      if (r.eps_calc) notes.push('EPS = net income / year-end shares');
       if (adjEps(r)) notes.push('Adjusted EPS is for fiscal ' + adjEps(r).year);
       if (r.plag) notes.push('Last traded ' + (r.pdate || (r.plag + ' trading days earlier')));
       var kinds = years.map(function (y) { var e = epsAt(r, y); return e ? e.kind : ''; });
@@ -840,26 +860,29 @@
     d.appendChild(table);
     d.appendChild(kv([
       (function () { var a = adjEps(row); return a ? ['Fiscal ' + a.year + ', adjusted', fmtNum(a.v, 2), 'analysts\u2019 basis (Nasdaq) - compare with the estimates'] : null; })(),
-      ['Last twelve months', fmtNum(row.eps_ttm, 2), row.eps_ttm != null ? 'GAAP' : null],
+      ['Last twelve months', fmtNum(row.eps_ttm, 2), row.eps_ttm != null ? (row.eps_calc ? 'net income \u00f7 shares' : 'GAAP') : null],
       ['P/E · forward P/E', (fmtNum(row.pe, 1) || '—') + ' · ' + (fmtNum(row.fpe, 1) || '—')],
-      ['Next-year EPS implied', fmtNum(get(row, 'feps'), 2), row.feps != null ? 'price ÷ Yahoo forward P/E' : null],
+      ['Next-year EPS', fmtNum(get(row, 'feps'), 2), row.feps != null ? (row.feps_src === 'nq' ? 'Nasdaq consensus' : 'price ÷ Yahoo forward P/E') : null],
       row.fy_end ? ['Latest fiscal year ended', fmtDay(row.fy_end)] : null
     ]));
     var caveats = [];
     if (row.fcur) caveats.push('Reports in ' + row.fcur + '. Per-share and money figures are converted to ' + cur + ': each fiscal year at that year’s average rate, trailing figures at the trailing-year average.');
     if (row.unit_flag) caveats.push(UNIT_NOTE);
+    if (row.eps_calc) caveats.push(EPS_CALC_NOTE);
     if (points.some(function (p) { return p.e && p.e.kind === 'e'; })) caveats.push('Reported figures are GAAP; analyst estimates are usually on an adjusted basis, so the step from the last reported year to the first estimate can overstate growth.');
     caveats.forEach(function (c) { d.appendChild(h('p', { class: 'fine', text: c })); });
 
     // valuation
     d.appendChild(h('h3', { text: 'Valuation' }));
     d.appendChild(kv([
-      ['Market cap', money(get(row, 'mcap')), row.mcap_src === 'nq' ? 'from Nasdaq' : row.val_date ? 'as of ' + fmtDay(row.val_date) : null],
-      ['Enterprise value', money(get(row, 'ev'))],
+      ['Market cap', money(get(row, 'mcap')), row.mcap_src === 'nq' ? 'from Nasdaq' : row.mcap_how ? 'price \u00d7 shares' + adrWords(row.adr_k) : row.val_date ? 'as of ' + fmtDay(row.val_date) : null],
+      ['Enterprise value', money(get(row, 'ev')), row.ev_calc ? 'market cap + debt \u2212 cash' : null],
       ['EBITDA', money(get(row, 'ebitda')), row.ebitda_b ? basisWords(row.ebitda_b) + ', excl. unusual items' : null],
       ['Free cash flow', money(get(row, 'fcf')), row.fcf_b ? basisWords(row.fcf_b) + ', operating cash flow − capex' : null],
       ['EV / EBITDA', isNum(row.ev) && isNum(row.ebitda) && row.ebitda > 0 ? fmtNum(row.ev / row.ebitda, 1) + '×' : null]
     ]));
+    if (row.mcap_how) d.appendChild(h('p', { class: 'fine', text: mcapNote(row) }));
+    if (row.ev_calc) d.appendChild(h('p', { class: 'fine', text: EV_CALC_NOTE }));
 
     // dividends
     d.appendChild(h('h3', { text: 'Dividends' }));

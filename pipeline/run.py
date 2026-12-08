@@ -242,6 +242,7 @@ def refresh(args, started):
         log("Exchange rates: %d currencies, %d failed" % (len(needed), len(fx_failed)))
 
     # ---- assemble rows --------------------------------------------------
+    history_units = snapshot.LazyUnits(as_of)   # market value per unit of price, from Yahoo's own past market caps
     for u in urows:
         symbol = u["symbol"]
         p = plan[symbol]
@@ -268,7 +269,10 @@ def refresh(args, started):
         if "f" in out:
             outcome = out["f"]
             if outcome.is_ok:
-                outcome = guarded(build_fundamentals, outcome.data, as_of, row, books, fx_failed)
+                q = out.get("q")
+                closes = q.data.get("_closes") if q is not None and q.is_ok else None
+                hints = cap_hints(row, p.base, history_units, closes)
+                outcome = guarded(build_fundamentals, outcome.data, as_of, row, books, fx_failed, closes, hints)
             note(errors, "f", symbol, outcome)
             snapshot.apply_result(row, "f", outcome, p.base, p.base_as_of)
 
@@ -347,14 +351,52 @@ def refresh(args, started):
     log("Finished in %ds, %d requests." % (duration, sum(s["requests"] for s in status["http"].values())))
 
 
-def build_fundamentals(series, as_of, row, books, fx_failed):
+def is_adr_symbol(symbol):
+    """Five-letter OTC symbols ending in Y are ADRs by convention (ratio to the ordinary share unknown)."""
+    return len(symbol) == 5 and symbol.endswith("Y")
+
+
+def cap_hints(row, base, history_units, closes=None):
+    """Fallbacks for a ticker's market value per unit of price, best first: (units, date, method)."""
+    _cur, scale = yahoo.split_currency(row.get("cur") or "USD")
+    price = row.get("price")
+    hints, weak = [], []
+    for source in (row, base):          # what this snapshot or the previous one worked out
+        if source and source.get("mu") and source.get("mcap_how"):
+            entry = (source["mu"], source.get("mu_d"), "carried")
+            (hints if source["mcap_how"] in ("ps", "pe", "hist", "carried") else weak).append(entry)
+    if row.get("nmcap") and compute.is_num(price) and price > 0:
+        hints.append((row["nmcap"] / (price * scale), None, "nq"))
+    found = history_units.get(row["s"])
+    if found:
+        mcap, day, then_price, snap_day = found
+        close = compute.value_on_or_before(closes or (), dates.parse_date(day), max_age_days=6)
+        unit_price = close[1] if close else then_price
+        if unit_price:
+            hints.append((mcap / (unit_price * scale), day, "hist"))
+    return hints + weak
+
+
+def build_fundamentals(series, as_of, row, books, fx_failed, closes=None, hints=()):
     """Statement series -> dashboard fields, converted into the currency the stock trades in."""
-    trade, _ = yahoo.split_currency(row.get("cur") or "USD")
+    trade, price_scale = yahoo.split_currency(row.get("cur") or "USD")
     rep, _scale = yahoo.split_currency(yahoo.reporting_currency(series))
     if rep and rep != trade and rep in fx_failed:
         return Result(FAILED, None, "exchange rate %s->%s unavailable" % (rep, trade), "fx")
     fields = yahoo.fundamentals_fields(series, as_of, price=row.get("price"), trade_currency=trade,
-                                       fx=books.get(trade) or compute.FxBook(trade))
+                                       fx=books.get(trade) or compute.FxBook(trade), closes=closes,
+                                       cap_hints=hints, price_scale=price_scale, is_adr=is_adr_symbol(row["s"]))
+    if "feps" not in fields and row.get("eps_e") and compute.is_num(row.get("price")):
+        # Yahoo's forward P/E (which gave next year's consensus for every ticker) is no longer sent:
+        # use Nasdaq's consensus for the first fiscal year after the last reported one.
+        last = max(fields.get("eps_a") or {"0": None})
+        ahead = sorted(y for y in row["eps_e"] if y > last)
+        est = row["eps_e"][ahead[0]] if ahead else None
+        value = est[0] if isinstance(est, (list, tuple)) else est
+        if compute.is_num(value):
+            fields["feps"], fields["feps_src"] = value, "nq"
+            if value > 0:
+                fields["fpe"] = compute.round_sig(row["price"] / value, 5)
     if not any(k in fields for k in ("eps_a", "mcap", "ev", "ebitda", "fcf", "z", "f")):
         return Result.no_data("Yahoo has no usable financial statements for this symbol")
     return Result.ok(fields)

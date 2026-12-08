@@ -30,7 +30,7 @@ DATASET_FIELDS = {
           "dy", "div_ttm", "dg5", "dg5_old", "div_freq", "div_last", "div_lapsed", "div_gap", "div_odd"),
     "f": ("fcur", "fx", "fx_missing", "fy_end", "eps_a", "eps_ar", "mcap", "val_date", "ev", "pe", "fpe", "peg", "feps",
           "ebitda", "ebitda_b", "fcf", "fcf_b", "eps_ttm", "unit_flag", "z", "zx", "z_miss", "z_est", "f", "ft",
-          "dy_cf", "dy_cf_b"),
+          "dy_cf", "dy_cf_b", "eps_calc", "mcap_how", "mu", "mu_d", "ev_calc", "feps_src", "adr_k"),
     "p": ("ysector", "yindustry"),
     "e": ("eps_e",),
     "a": ("eps_adj",),
@@ -95,6 +95,29 @@ def load_previous(as_of):
         if snap:
             return snap
     return None
+
+
+class LazyUnits(object):
+    """The last market cap Yahoo itself sent for each ticker: (mcap, its date, snapshot price, snapshot day).
+
+    Read from earlier snapshots only when first needed. A fallback for when Yahoo's ratios do not
+    pin it down (see yahoo.market_units).
+    """
+
+    def __init__(self, before, max_files=25):
+        self.before, self.max_files, self._units = before, max_files, None
+
+    def get(self, symbol):
+        if self._units is None:
+            self._units = {}
+            for day in list(reversed([d for d in list_snapshot_dates() if d < self.before]))[:self.max_files]:
+                for row in (load_snapshot(day) or {}).get("rows", []):
+                    s, mcap, price = row.get("s"), row.get("mcap"), row.get("price")
+                    if (s and s not in self._units and compute.is_num(mcap) and compute.is_num(price) and price > 0
+                            and not row.get("mcap_src") and not row.get("mcap_how")):
+                        # Yahoo's market cap was dated (val_date), often a week or two before the snapshot
+                        self._units[s] = (mcap, row.get("val_date") or str(day), price, str(day))
+        return self._units.get(symbol)
 
 
 def rows_by_symbol(snap):

@@ -46,8 +46,9 @@ UNAVAILABLE = (
      "wanted": "Consensus EPS for 2026-2030 from GuruFocus, MarketWatch or Yahoo",
      "reason": "Those estimate pages refuse scheduled jobs (Cloudflare, DataDome, and a Yahoo login token that scripts are "
                "not given), and no open feed carries estimates for OTC-traded ADRs.",
-     "instead": "Nasdaq's consensus for the next 3-4 fiscal years, exchange-listed tickers only. For OTC tickers: next "
-                "year's EPS implied by Yahoo's forward P/E, where Yahoo has one. The fifth year is usually blank.",
+     "instead": "Nasdaq's consensus for the next 3-4 fiscal years, exchange-listed tickers only. Until 7 Dec 2026 "
+                "next year's EPS for OTC tickers came from Yahoo's forward P/E; Yahoo no longer sends that to scripts, "
+                "so OTC tickers now have no estimates. The fifth year is usually blank.",
      "option": "A licensed estimates feed (GuruFocus, FactSet, LSEG or a market-data API vendor), or hand entry."},
     {"name": "GuruFocus Altman Z-Score and Piotroski F-Score",
      "wanted": "The two scores exactly as GuruFocus publishes them",
@@ -68,6 +69,18 @@ UNAVAILABLE = (
      "reason": "Same signed-in-only Yahoo data.",
      "instead": "The workbook's own Country label; Nasdaq's listing record where the workbook is blank.",
      "option": "Fill in the workbook's Country column - it always wins."},
+    {"name": "Yahoo's reported EPS, market cap and enterprise value (withheld since 7 Dec 2026)",
+     "wanted": "Diluted EPS per year, market cap, enterprise value and P/E exactly as Yahoo reports them",
+     "reason": "On 7 Dec 2026 Yahoo stopped sending revenue, EPS, average share counts, market cap, enterprise value "
+               "and P/E in the statement feed it gives scripts (they now come back empty for every ticker). The "
+               "balance sheet, cash flow, net income, share counts and its quarterly valuation ratios are still sent.",
+     "instead": "Worked out from what is still sent, and marked with a dotted underline: market cap = price x shares "
+                "outstanding (x the ADR ratio, read from Yahoo's last market cap, Nasdaq's, or Yahoo's price/sales "
+                "ratio); EV = market cap + debt - cash; EPS = net income / year-end shares; revenue (for Altman Z and "
+                "Piotroski) = operating revenue. Checked against Yahoo's last figures: market cap and EV are usually "
+                "within 1-2%, EPS within a few percent. A few newly added ADRs with no ratio to go on have no market cap.",
+     "option": "Nasdaq's market cap is used where it lists the stock; for the rest a licensed fundamentals feed, or "
+               "hand entry for the names that matter."},
     {"name": "Complete dividend history for some ADRs",
      "wanted": "Dividend yield and 5-year dividend growth for every ticker",
      "reason": "Yahoo's per-share dividend history stops in 2025 for many ADRs, mostly Japanese ones; the fuller figures "

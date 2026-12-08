@@ -13,6 +13,7 @@ from __future__ import annotations
 import collections
 import datetime as dt
 import json
+import math
 import urllib.parse
 from typing import Dict, List, Optional, Tuple
 
@@ -25,16 +26,23 @@ SEARCH_URL = "https://query2.finance.yahoo.com/v1/finance/search?%s"
 
 Point = collections.namedtuple("Point", "date value currency")
 
+_BALANCE_EXTRA = ["TotalDebt", "CashAndCashEquivalents", "CashCashEquivalentsAndShortTermInvestments",
+                  "MinorityInterest", "PreferredStockEquity"]
 _ANNUAL = ["TotalRevenue", "GrossProfit", "EBIT", "NetIncome", "NetIncomeCommonStockholders", "DilutedEPS", "BasicEPS",
            "OperatingCashFlow", "FreeCashFlow", "TotalAssets", "CurrentAssets", "CurrentLiabilities",
            "TotalLiabilitiesNetMinorityInterest", "RetainedEarnings", "LongTermDebt", "OrdinarySharesNumber",
            "DilutedAverageShares", "WorkingCapital", "EBITDA", "NormalizedEBITDA",
-           "CashDividendsPaid", "StockholdersEquity", "CapitalStock", "AdditionalPaidInCapital", "TreasuryStock"]
+           "CashDividendsPaid", "StockholdersEquity", "CapitalStock", "AdditionalPaidInCapital", "TreasuryStock",
+           # Since 7 Dec 2026 Yahoo no longer sends revenue, EPS, average share counts, market cap or enterprise
+           # value to scripts. The series below are still sent and are what those figures are rebuilt from.
+           "OperatingRevenue", "PsRatio", "PeRatio"] + _BALANCE_EXTRA
 _QUARTERLY = ["TotalAssets", "CurrentAssets", "CurrentLiabilities", "TotalLiabilitiesNetMinorityInterest",
               "RetainedEarnings", "WorkingCapital", "StockholdersEquity", "CapitalStock", "AdditionalPaidInCapital",
-              "TreasuryStock"]
+              "TreasuryStock", "OperatingRevenue", "NetIncomeCommonStockholders", "OrdinarySharesNumber",
+              "PsRatio", "PeRatio"] + _BALANCE_EXTRA
 _TRAILING = ["TotalRevenue", "EBIT", "EBITDA", "NormalizedEBITDA", "FreeCashFlow", "DilutedEPS", "CashDividendsPaid",
-             "MarketCap", "EnterpriseValue", "PeRatio", "ForwardPeRatio", "PegRatio"]
+             "MarketCap", "EnterpriseValue", "PeRatio", "ForwardPeRatio", "PegRatio",
+             "OperatingRevenue", "NetIncomeCommonStockholders"]
 TS_TYPES = (["annual" + t for t in _ANNUAL] + ["quarterly" + t for t in _QUARTERLY] + ["trailing" + t for t in _TRAILING])
 
 # Yahoo exchange codes -> the short label shown in the table.
@@ -183,7 +191,9 @@ def quote_fields(meta, bars, divs, as_of):
     if dm["status"] == "gap":
         out["div_gap"] = 1      # regular payer with nothing on record for over a year: yield left blank, not shown as 0
         out.pop("div_ttm", None)
-    return {k: v for k, v in out.items() if v is not None}
+    out = {k: v for k, v in out.items() if v is not None}
+    out["_closes"] = closes[-600:]   # used to rebuild the market cap this run (never stored: not a dataset field)
+    return out
 
 
 def _exchange_label(meta):
@@ -294,7 +304,7 @@ def fiscal_year_ends(series):
     # type: (Dict[str, List[Point]]) -> List[dt.date]
     """Fiscal year-end dates, oldest first, ignoring stray interim rows Yahoo sometimes mixes in."""
     seen = set()
-    for name in ("annualTotalAssets", "annualNetIncome", "annualTotalRevenue", "annualDilutedEPS"):
+    for name in ("annualTotalAssets", "annualNetIncome", "annualTotalRevenue", "annualOperatingRevenue", "annualDilutedEPS"):
         for p in series.get(name, ()):
             seen.add(p.date)
         if len(seen) >= 3:
@@ -316,15 +326,94 @@ def fiscal_year_ends(series):
 
 
 def reporting_currency(series):
-    for name in ("annualTotalRevenue", "annualNetIncome", "annualTotalAssets", "trailingTotalRevenue", "annualDilutedEPS"):
+    for name in ("annualTotalRevenue", "annualOperatingRevenue", "annualNetIncome", "annualTotalAssets",
+                 "trailingTotalRevenue", "annualDilutedEPS"):
         pts = series.get(name)
         if pts and pts[-1].currency:
             return pts[-1].currency
     return None
 
 
-def fundamentals_fields(series, as_of, price=None, trade_currency="USD", fx=None):
+EV_CASH = "CashCashEquivalentsAndShortTermInvestments"
+# How a market cap was worked out when Yahoo sent none (see market_units).
+CAP_METHODS = ("ps", "pe", "carried", "nq", "hist", "shares")
+
+
+def _sum_quarters(points, end):
+    """Twelve months to `end` from four consecutive quarterly values, or None."""
+    qs = [p for p in points or () if p.date <= end + dt.timedelta(days=6)]
+    if len(qs) < 4 or abs((qs[-1].date - end).days) > 6 or (qs[-1].date - qs[-4].date).days > 290:
+        return None
+    return sum(p.value for p in qs[-4:])
+
+
+# ADR ratios seen in practice, as traded units per ordinary share (an ADR of 4 shares is 0.25).
+_NICE_RATIOS = sorted(set([float(n) for n in (1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 16, 20, 25, 30, 40, 50, 100)] +
+                          [1.0 / n for n in (2, 3, 4, 5, 6, 8, 10, 12, 15, 16, 20, 25, 30, 40, 50, 100)]))
+
+
+def units_per_share(units, shares, tolerance=0.06):
+    """Traded units per ordinary share (1 for an ordinary share, 0.25 for an ADR of four shares),
+    snapped to a standard ratio. None when no standard ratio is clearly the nearest within
+    `tolerance` (e.g. several share classes, or a rough estimate that falls between two ratios)."""
+    if not units or not shares or units <= 0 or shares <= 0:
+        return None
+    raw = units / shares
+    ranked = sorted(_NICE_RATIOS, key=lambda r: abs(math.log(raw / r)))
+    best, runner = ranked[0], ranked[1]
+    if abs(raw / best - 1) > tolerance or abs(math.log(raw / runner)) < 1.5 * abs(math.log(raw / best)):
+        return None
+    return best
+
+
+def market_units(series, closes, fx, trade_currency, price_scale=1.0):
+    """Market value per unit of the traded security's price, from Yahoo's own valuation ratios.
+
+    Yahoo still sends price/sales and P/E at each quarter (or year) end. Price/sales x that period's
+    revenue is the market cap on that day; divided by the close that day it gives the number of
+    traded units (shares, or ADRs) the market cap is spread over. Today's market cap is then that
+    number x today's price, which keeps ADR ratios right without knowing them.
+    -> (units, date, method) or None.
+    """
+    """
+    Accuracy: Yahoo's ratios are computed on a price from some days after the period end, so this
+    is within about 15%: good enough to tell an ADR ratio apart, not to use as the market cap itself.
+    """
+    if not closes:
+        return None
+    cands = []
+    for period in ("quarterly", "annual"):
+        for ratio_name, base_name in (("PsRatio", "OperatingRevenue"), ("PeRatio", "NetIncomeCommonStockholders")):
+            for pt in reversed(series.get(period + ratio_name) or ()):
+                if not pt.value or pt.value <= 0:
+                    continue
+                if period == "quarterly":
+                    base = _sum_quarters(series.get("quarterly" + base_name), pt.date)
+                    if base is None:
+                        base = _near(series.get("trailing" + base_name), pt.date)
+                else:
+                    base = _near(series.get("annual" + base_name), pt.date)
+                if base is None or base <= 0:
+                    continue
+                cands.append((pt.date, period == "quarterly", ratio_name == "PsRatio", pt.value * base, ratio_name))
+                break
+    if not cands:
+        return None
+    day, _q, _ps, value_rep, ratio_name = max(cands)      # latest date; quarterly, then price/sales, win ties
+    rep, scale = split_currency(reporting_currency(series))
+    rate = 1.0 if not rep or rep == trade_currency else fx.spot(rep, day)
+    close = compute.value_on_or_before(closes, day, max_age_days=6)
+    if rate is None or not close or close[1] <= 0:
+        return None
+    return value_rep * scale * rate / (close[1] * price_scale), day, "ps" if ratio_name == "PsRatio" else "pe"
+
+
+def fundamentals_fields(series, as_of, price=None, trade_currency="USD", fx=None, closes=None, cap_hints=(),
+                        price_scale=1.0, is_adr=False):
     """Derived fundamentals for one ticker.
+
+    `closes` are (date, close) points of the traded security, `cap_hints` fallbacks for its market
+    value per unit of price (see run.build_fundamentals), used only when Yahoo sends no market cap.
 
     Statement values come in the company's reporting currency; per-share and money
     figures are converted into the currency the stock trades in:
@@ -334,6 +423,10 @@ def fundamentals_fields(series, as_of, price=None, trade_currency="USD", fx=None
     """
     fx = fx or compute.FxBook(trade_currency)
     out = {}
+    series = dict(series)
+    for period in ("annual", "quarterly", "trailing"):    # operating revenue stands in for total revenue
+        if not series.get(period + "TotalRevenue") and series.get(period + "OperatingRevenue"):
+            series[period + "TotalRevenue"] = series[period + "OperatingRevenue"]
     rep_raw = reporting_currency(series)
     rep, scale = split_currency(rep_raw)
     rep = rep or trade_currency
@@ -369,6 +462,10 @@ def fundamentals_fields(series, as_of, price=None, trade_currency="USD", fx=None
             if ni is None:
                 ni = _near(series.get("annualNetIncome"), day)
             shares = _near(series.get("annualDilutedAverageShares"), day)
+            if shares is None:   # year-end share count: close to, not the same as, the average used for EPS
+                shares = _near(series.get("annualOrdinarySharesNumber"), day)
+                if shares and ni is not None:
+                    out["eps_calc"] = 1
             eps = compute.safe_div(ni, shares)
         if eps is None:
             continue
@@ -390,6 +487,51 @@ def fundamentals_fields(series, as_of, price=None, trade_currency="USD", fx=None
         mcap = _to_trade(mcap_pt, trade_currency, fx, as_of)
         out["mcap"] = compute.round_sig(mcap, 6)
         out["val_date"] = mcap_pt.date.isoformat()
+    elif compute.is_num(price) and price > 0:
+        # Market cap = price x shares outstanding (what Yahoo itself did), with ADRs counted in ADRs:
+        # units per share (the ADR ratio) comes from an earlier market cap, Nasdaq's, or Yahoo's ratios.
+        shares = _latest(series.get("quarterlyOrdinarySharesNumber"), as_of, max_age_days=220)
+        if shares is None and fy and (as_of - fy[-1]).days <= 500:
+            value = _near(series.get("annualOrdinarySharesNumber"), fy[-1])
+            shares = Point(fy[-1], value, None) if value else None
+        share_count = shares.value if shares is not None and shares.value > 0 else None
+        found, loose = None, None
+        for units, day, how in cap_hints or ():
+            if not units or units <= 0:
+                continue
+            k = units_per_share(units, share_count)
+            if k:
+                found = (share_count * k, shares.date, how, k)
+                break
+            if loose is None:
+                loose = (units, day, how, None)   # reliable, but no clean ratio (e.g. several share classes)
+        if found is None and loose is None and share_count:
+            rough = market_units(series, closes, fx, trade_currency, price_scale)
+            k = units_per_share(rough[0], share_count, tolerance=0.2) if rough else None
+            if k:
+                found = (share_count * k, shares.date, rough[2], k)
+            elif not is_adr and rough is None:
+                found = (share_count, shares.date, "shares", 1.0)   # nothing else to go on: assume 1:1
+        if found is None and loose is not None:
+            # e.g. an unusual ADR ratio, or several share classes: keep the exact units-per-share
+            # so per-share figures can still be put on the traded unit's basis
+            found = loose[:3] + (loose[0] / share_count if share_count else None,)
+        if found is not None:
+            units, day, how, k = found
+            if k:
+                out["adr_k"] = compute.round_sig(k, 6)
+            mcap = units * price * price_scale
+            out["mcap"] = compute.round_sig(mcap, 6)
+            out["val_date"] = as_of.isoformat()
+            out["mcap_how"] = how
+            out["mu"] = compute.round_sig(units, 7)                       # kept so later runs can reuse it
+            out["mu_d"] = day.isoformat() if hasattr(day, "isoformat") else day
+    # EPS worked out here is per ordinary share; restate it per traded unit (ADR) like Yahoo did.
+    k = out.get("adr_k")
+    if out.get("eps_calc") and k and k != 1.0:
+        out["eps_a"] = {y: compute.round_sig(v / k, 5) for y, v in (out.get("eps_a") or {}).items()}
+        if eps_raw:
+            out["eps_ar"] = {y: compute.round_sig(v / k, 5) for y, v in out["eps_ar"].items()}
     ev_pt = _closest(series.get("trailingEnterpriseValue"), as_of)
     if ev_pt:
         out["ev"] = compute.round_sig(_to_trade(ev_pt, trade_currency, fx, as_of), 6)
@@ -444,6 +586,47 @@ def fundamentals_fields(series, as_of, price=None, trade_currency="USD", fx=None
         if pt:
             return pt.value
         return _near(series.get("annual" + item), fy[-1]) if fy and (as_of - fy[-1]).days <= 500 else None
+
+    # ---- rebuilt valuation when Yahoo sent none ----------------------
+    def to_trade_spot(value):
+        if value is None:
+            return None
+        if not converted:
+            return value
+        return None if spot is None else value * scale * spot
+
+    if mcap is not None and "ev" not in out:
+        # enterprise value = market cap + debt + minority interests + preferred - cash and short-term investments
+        # (Yahoo's definition; checked against Yahoo's own figures from before it stopped sending them)
+        # Companies with a classified balance sheet: cash and short-term investments. Insurers and other
+        # financials (no current assets line): cash only, as their investment portfolio is the business.
+        debt = balance("TotalDebt")
+        names = (EV_CASH, "CashAndCashEquivalents") if balance("CurrentAssets") is not None else \
+            ("CashAndCashEquivalents", EV_CASH)
+        cash = next((v for v in (balance(n) for n in names) if v is not None), None)
+        if debt is not None and cash is not None:
+            extra = (balance("MinorityInterest") or 0.0) + (balance("PreferredStockEquity") or 0.0)
+            net = to_trade_spot(debt + extra - cash)
+            if net is not None:
+                out["ev"] = compute.round_sig(mcap + net, 6)
+                out["ev_calc"] = 1
+    ni_ttm, ni_date = None, None
+    pt = _latest(series.get("trailingNetIncomeCommonStockholders"), as_of, max_age_days=220)
+    if pt:
+        ni_ttm, ni_date = pt.value, pt.date
+    elif fy and (as_of - fy[-1]).days <= 500:
+        ni_ttm, ni_date = _near(series.get("annualNetIncomeCommonStockholders"), fy[-1]), fy[-1]
+    ni_trade = conv_avg(ni_ttm, ni_date) if ni_ttm is not None else None
+    if "pe" not in out and mcap is not None and ni_trade and ni_trade > 0:
+        out["pe"] = compute.round_sig(mcap / ni_trade, 5)
+    if "eps_ttm" not in out and ni_trade is not None:
+        shares = _latest(series.get("quarterlyOrdinarySharesNumber"), as_of, max_age_days=220)
+        if shares is None and fy:
+            value = _near(series.get("annualOrdinarySharesNumber"), fy[-1])
+            shares = Point(fy[-1], value, None) if value else None
+        if shares is not None and shares.value > 0:
+            out["eps_ttm"] = compute.round_sig(ni_trade / (shares.value * (out.get("adr_k") or 1.0)), 5)
+            out["eps_calc"] = 1
 
     # ---- dividends from the cash-flow statement ----------------------
     # Total cash paid to shareholders / market value. Used when the per-share dividend history has holes

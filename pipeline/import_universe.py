@@ -67,13 +67,22 @@ def main(argv):
         current = {}
     in_workbook = {r["symbol"] for r in rows}
     for row in rows:
-        row["hidden"] = (current.get(row["symbol"]) or {}).get("hidden", "")
+        old = current.get(row["symbol"]) or {}
+        row["hidden"] = old.get("hidden", "")
+        for key in ("name", "country", "sector", "industry"):   # a blank cell keeps what was known
+            if not row[key] and old.get(key):
+                row[key] = old[key]
+    # Tickers left out of the workbook are kept as hidden rows, so they can be restored on the dashboard.
     dropped = sorted(s for s, r in current.items() if s not in in_workbook and not r.get("hidden"))
+    for symbol in sorted(s for s in current if s not in in_workbook):
+        rows.append(dict(current[symbol], hidden=current[symbol].get("hidden") or "1"))
+    rows.sort(key=lambda r: r["symbol"])
     universe.save(rows)
-    print("Wrote %d tickers to %s (%d hidden)" % (len(rows), config.UNIVERSE_CSV, sum(1 for r in rows if r["hidden"])))
+    shown = sum(1 for r in rows if not r["hidden"])
+    print("Wrote %s: %d tickers shown, %d hidden" % (config.UNIVERSE_CSV, shown, len(rows) - shown))
     if dropped:
-        print("These tickers were in universe.csv but not in the workbook, and have been dropped "
-              "(add them to the workbook, or re-add them on the dashboard): %s" % ", ".join(dropped))
+        print("Not in the workbook, now hidden (restore them under Manage tickers on the dashboard): %s"
+              % ", ".join(dropped))
 
 
 if __name__ == "__main__":

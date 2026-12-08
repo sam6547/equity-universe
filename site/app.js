@@ -564,7 +564,8 @@
           stale = isStale(row, 'e');
           if (stale) title += '\n' + staleTitle(row, 'e');
         } else if (e.kind === 'a') {
-          title = 'Reported (GAAP diluted) · Yahoo Finance' + (row.fcur ? ' · converted from ' + row.fcur : '');
+          title = (row.eps_calc ? 'Reported net income \u00f7 shares · Yahoo Finance' : 'Reported (GAAP diluted) · Yahoo Finance') + (row.fcur ? ' · converted from ' + row.fcur : '');
+          if (row.eps_calc) { cls.push('alt'); title += '\n' + EPS_CALC_NOTE; }
           stale = isStale(row, 'f');
           if (stale) title += '\n' + staleTitle(row, 'f');
           if (row.unit_flag) { check = true; title += '\n' + UNIT_NOTE; }
@@ -609,7 +610,6 @@
         if (c.key === 'mcap' && row.mcap_src === 'nq') title = 'From Nasdaq (Yahoo had no figure)';
         if (!o && c.key === 'mcap' && row.mcap_how) { cls.push('alt'); title = mcapNote(row); }
         if (!o && c.key === 'ev' && row.ev_calc) { cls.push('alt'); title = EV_CALC_NOTE; }
-        if (!o && c.eps && row.eps_calc && (epsAt(row, c.eps) || {}).kind === 'a') { cls.push('alt'); title = (title ? title + '\n' : '') + EPS_CALC_NOTE; }
         if (c.key === 'feps' && row.feps_src === 'nq') title = 'Nasdaq consensus for the next fiscal year';
         if (c.ds && !o && isStale(row, c.ds) && !(c.key === 'name' && !row.yname)) {
           stale = true;
